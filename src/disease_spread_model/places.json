@@ -1,0 +1,533 @@
+[
+  {
+    "id": "DS_ALFA",
+    "building_code": null,
+    "official_name_pl": "DS Alfa",
+    "common_name": "DS Alfa",
+    "type": "dormitory",
+    "lat": 50.0657379,
+    "lon": 19.9157264
+  },
+  {
+    "id": "DS_1_OLIMP",
+    "building_code": null,
+    "official_name_pl": "DS1 Olimp",
+    "common_name": "DS1 Olimp",
+    "type": "dormitory",
+    "lat": 50.0690107,
+    "lon": 19.9043104
+  },
+  {
+    "id": "DS_2_BABILON",
+    "building_code": null,
+    "official_name_pl": "DS2 Babilon",
+    "common_name": "DS2 Babilon",
+    "type": "dormitory",
+    "lat": 50.0693532,
+    "lon": 19.9049074
+  },
+  {
+    "id": "DS_3_AKROPOL",
+    "building_code": null,
+    "official_name_pl": "DS3 Akropol",
+    "common_name": "DS3 Akropol",
+    "type": "dormitory",
+    "lat": 50.0695433,
+    "lon": 19.9029198
+  },
+  {
+    "id": "DS_4_FILUTEK",
+    "building_code": null,
+    "official_name_pl": "DS4 Filutek",
+    "common_name": "DS4 Filutek",
+    "type": "dormitory",
+    "lat": 50.0693116,
+    "lon": 19.9057519
+  },
+  {
+    "id": "DS_5_STRUMYK",
+    "building_code": null,
+    "official_name_pl": "DS5 Strumyk",
+    "common_name": "DS5 Strumyk",
+    "type": "dormitory",
+    "lat": 50.0687743,
+    "lon": 19.905557
+  },
+  {
+    "id": "DS_6_BRATEK",
+    "building_code": null,
+    "official_name_pl": "DS6 Bratek",
+    "common_name": "DS6 Bratek",
+    "type": "dormitory",
+    "lat": 50.0684591,
+    "lon": 19.9053296
+  },
+  {
+    "id": "DS_7_ZASCIANEK",
+    "building_code": null,
+    "official_name_pl": "DS7 Zaścianek",
+    "common_name": "DS7 Zascianek",
+    "type": "dormitory",
+    "lat": 50.0679919,
+    "lon": 19.9051609
+  },
+  {
+    "id": "DS_8_STOKROTKA",
+    "building_code": null,
+    "official_name_pl": "DS8 Stokrotka",
+    "common_name": "DS8 Stokrotka",
+    "type": "dormitory",
+    "lat": 50.0674827,
+    "lon": 19.9050885
+  },
+  {
+    "id": "DS_9_OMEGA",
+    "building_code": null,
+    "official_name_pl": "DS9 Omega",
+    "common_name": "DS9 Omega",
+    "type": "dormitory",
+    "lat": 50.0691509,
+    "lon": 19.9068784
+  },
+  {
+    "id": "DS_10_HAJDUCZEK",
+    "building_code": null,
+    "official_name_pl": "DS10 Hajduczek",
+    "common_name": "DS10 Hajduczek",
+    "type": "dormitory",
+    "lat": 50.0686881,
+    "lon": 19.9068228
+  },
+  {
+    "id": "DS_11_BONUS",
+    "building_code": null,
+    "official_name_pl": "DS11 Bonus",
+    "common_name": "DS11 Bonus",
+    "type": "dormitory",
+    "lat": 50.068288,
+    "lon": 19.9066791
+  },
+  {
+    "id": "DS_12_PROMYK",
+    "building_code": null,
+    "official_name_pl": "DS12 Promyk",
+    "common_name": "DS12 Promyk",
+    "type": "dormitory",
+    "lat": 50.0678877,
+    "lon": 19.9061982
+  },
+  {
+    "id": "DS_13_STRASZNY_DWOR",
+    "building_code": null,
+    "official_name_pl": "DS13 Straszny Dwór",
+    "common_name": "DS13 Straszny Dwor",
+    "type": "dormitory",
+    "lat": 50.0674244,
+    "lon": 19.9061509
+  },
+  {
+    "id": "DS_14_KAPITOL",
+    "building_code": null,
+    "official_name_pl": "DS14 Kapitol",
+    "common_name": "DS14 Kapitol",
+    "type": "dormitory",
+    "lat": 50.0677141,
+    "lon": 19.9071471
+  },
+  {
+    "id": "DS_15_MARATON",
+    "building_code": null,
+    "official_name_pl": "DS15 Maraton",
+    "common_name": "DS15 Maraton",
+    "type": "dormitory",
+    "lat": 50.0680109,
+    "lon": 19.9015759
+  },
+  {
+    "id": "DS_16_ITAKA",
+    "building_code": null,
+    "official_name_pl": "DS16 Itaka",
+    "common_name": "DS16 Itaka",
+    "type": "dormitory",
+    "lat": 50.0684427,
+    "lon": 19.9017345
+  },
+  {
+    "id": "DS_17_ARKADIA",
+    "building_code": null,
+    "official_name_pl": "DS17 Arkadia",
+    "common_name": "DS17 Arkadia",
+    "type": "dormitory",
+    "lat": 50.0689453,
+    "lon": 19.902038
+  },
+  {
+    "id": "DS_18_ODYSEJA",
+    "building_code": null,
+    "official_name_pl": "DS18 Odyseja",
+    "common_name": "DS18 Odyseja",
+    "type": "dormitory",
+    "lat": 50.0695341,
+    "lon": 19.9019118
+  },
+  {
+    "id": "DS_19_APOLLO",
+    "building_code": null,
+    "official_name_pl": "DS19 Apollo",
+    "common_name": "DS19 Apollo",
+    "type": "dormitory",
+    "lat": 50.069845,
+    "lon": 19.9021483
+  },
+  {
+    "id": "MIASTECZKO_CORE",
+    "building_code": null,
+    "official_name_pl": "Miasteczko",
+    "common_name": "Miasteczko student housing area (recreational hub)",
+    "type": "recreational",
+    "lat": 50.068373550000004,
+    "lon": 19.906004350000003
+  },
+  {
+    "id": "LIBRARY_MAIN_U1",
+    "building_code": "U-1",
+    "official_name_pl": "Biblioteka Główna AGH",
+    "common_name": "AGH Main Library",
+    "type": "academic",
+    "lat": 50.064547,
+    "lon": 19.9232974
+  },
+  {
+    "id": "PAV_A0",
+    "building_code": "A-0",
+    "official_name_pl": "Gmach Główny AGH (A-0)",
+    "common_name": "AGH Main Building (A-0)",
+    "type": "admin",
+    "lat": 50.064547,
+    "lon": 19.92362975992205
+  },
+  {
+    "id": "PAV_A1",
+    "building_code": "A-1",
+    "official_name_pl": "Pawilon A-1",
+    "common_name": "Pavilion A-1",
+    "type": "academic",
+    "lat": 50.064547,
+    "lon": 19.923962119844106
+  },
+  {
+    "id": "PAV_A2",
+    "building_code": "A-2",
+    "official_name_pl": "Pawilon A-2",
+    "common_name": "Pavilion A-2",
+    "type": "academic",
+    "lat": 50.064547,
+    "lon": 19.924294479766157
+  },
+  {
+    "id": "PAV_A3",
+    "building_code": "A-3",
+    "official_name_pl": "Pawilon A-3",
+    "common_name": "Pavilion A-3",
+    "type": "academic",
+    "lat": 50.064547,
+    "lon": 19.92462683968821
+  },
+  {
+    "id": "PAV_A4",
+    "building_code": "A-4",
+    "official_name_pl": "Pawilon A-4",
+    "common_name": "Pavilion A-4",
+    "type": "academic",
+    "lat": 50.0652275,
+    "lon": 19.9232974
+  },
+  {
+    "id": "PAV_B1",
+    "building_code": "B-1",
+    "official_name_pl": "Pawilon B-1",
+    "common_name": "Pavilion B-1",
+    "type": "academic",
+    "lat": 50.0652275,
+    "lon": 19.92362975992205
+  },
+  {
+    "id": "PAV_B2",
+    "building_code": "B-2",
+    "official_name_pl": "Pawilon B-2",
+    "common_name": "Pavilion B-2",
+    "type": "academic",
+    "lat": 50.0652275,
+    "lon": 19.923962119844106
+  },
+  {
+    "id": "PAV_B3",
+    "building_code": "B-3",
+    "official_name_pl": "Pawilon B-3",
+    "common_name": "Pavilion B-3",
+    "type": "academic",
+    "lat": 50.0652275,
+    "lon": 19.924294479766157
+  },
+  {
+    "id": "PAV_B4",
+    "building_code": "B-4",
+    "official_name_pl": "Pawilon B-4",
+    "common_name": "Pavilion B-4",
+    "type": "academic",
+    "lat": 50.0652275,
+    "lon": 19.92462683968821
+  },
+  {
+    "id": "PAV_B5",
+    "building_code": "B-5",
+    "official_name_pl": "Pawilon B-5",
+    "common_name": "Pavilion B-5",
+    "type": "academic",
+    "lat": 50.0670501,
+    "lon": 19.916969
+  },
+  {
+    "id": "PAV_B6",
+    "building_code": "B-6",
+    "official_name_pl": "Pawilon B-6",
+    "common_name": "Pavilion B-6",
+    "type": "academic",
+    "lat": 50.065908,
+    "lon": 19.9232974
+  },
+  {
+    "id": "PAV_B7",
+    "building_code": "B-7",
+    "official_name_pl": "Pawilon Matematyki B-7",
+    "common_name": "Mathematics pavilion B-7",
+    "type": "academic",
+    "lat": 50.0673182,
+    "lon": 19.9164975
+  },
+  {
+    "id": "PAV_B8",
+    "building_code": "B-8",
+    "official_name_pl": "Centrum Ceramiki B-8",
+    "common_name": "Ceramics Centre B-8",
+    "type": "academic",
+    "lat": 50.065908,
+    "lon": 19.92362975992205
+  },
+  {
+    "id": "PAV_B9",
+    "building_code": "B-9",
+    "official_name_pl": "Pawilon B-9",
+    "common_name": "Pavilion B-9",
+    "type": "academic",
+    "lat": 50.067369,
+    "lon": 19.9161464
+  },
+  {
+    "id": "PAV_C1",
+    "building_code": "C-1",
+    "official_name_pl": "Pawilon C-1",
+    "common_name": "Pavilion C-1",
+    "type": "academic",
+    "lat": 50.065908,
+    "lon": 19.923962119844106
+  },
+  {
+    "id": "PAV_C2",
+    "building_code": "C-2",
+    "official_name_pl": "Pawilon C-2",
+    "common_name": "Pavilion C-2",
+    "type": "academic",
+    "lat": 50.065908,
+    "lon": 19.924294479766157
+  },
+  {
+    "id": "PAV_C3",
+    "building_code": "C-3",
+    "official_name_pl": "Pawilon C-3",
+    "common_name": "Pavilion C-3",
+    "type": "academic",
+    "lat": 50.065908,
+    "lon": 19.92462683968821
+  },
+  {
+    "id": "PAV_C4",
+    "building_code": "C-4",
+    "official_name_pl": "Pawilon C-4",
+    "common_name": "Pavilion C-4",
+    "type": "academic",
+    "lat": 50.0665885,
+    "lon": 19.9232974
+  },
+  {
+    "id": "PAV_C5",
+    "building_code": "C-5",
+    "official_name_pl": "Centrum Energetyki C-5",
+    "common_name": "AGH Energy Centre C-5",
+    "type": "academic",
+    "lat": 50.0665885,
+    "lon": 19.9209312
+  },
+  {
+    "id": "PAV_C6",
+    "building_code": "C-6",
+    "official_name_pl": "Centrum Energetyki C-6",
+    "common_name": "AGH Energy Centre C-6",
+    "type": "academic",
+    "lat": 50.0665885,
+    "lon": 19.9209312
+  },
+  {
+    "id": "PAV_D1",
+    "building_code": "D-1",
+    "official_name_pl": "Pawilon Wibroakustyki D-1",
+    "common_name": "Vibroacoustics pavilion D-1",
+    "type": "academic",
+    "lat": 50.0647433,
+    "lon": 19.9197126
+  },
+  {
+    "id": "PAV_D4",
+    "building_code": "D-4",
+    "official_name_pl": "Pawilon D-4",
+    "common_name": "Pavilion D-4",
+    "type": "academic",
+    "lat": 50.0665885,
+    "lon": 19.92362975992205
+  },
+  {
+    "id": "PAV_D5",
+    "building_code": "D-5",
+    "official_name_pl": "Pawilon Telekomunikacji D-5",
+    "common_name": "Telecommunications pavilion D-5",
+    "type": "academic",
+    "lat": 50.0670346,
+    "lon": 19.9152666
+  },
+  {
+    "id": "PAV_D6",
+    "building_code": "D-6",
+    "official_name_pl": "Pawilon Telekomunikacji D-6",
+    "common_name": "Telecommunications pavilion D-6",
+    "type": "academic",
+    "lat": 50.0670346,
+    "lon": 19.9152666
+  },
+  {
+    "id": "PAV_D7",
+    "building_code": "D-7",
+    "official_name_pl": "Ząb Geologii D-7",
+    "common_name": "Geology annex (ząb) D-7",
+    "type": "academic",
+    "lat": 50.0668886,
+    "lon": 19.9123361
+  },
+  {
+    "id": "PAV_D8",
+    "building_code": "D-8",
+    "official_name_pl": "Pawilon Odlewnictwa D-8",
+    "common_name": "Foundry pavilion D-8",
+    "type": "academic",
+    "lat": 50.0668887,
+    "lon": 19.9110101
+  },
+  {
+    "id": "PAV_D9",
+    "building_code": "D-9",
+    "official_name_pl": "Ząb Kawiory 40 D-9",
+    "common_name": "Kawiory 40 annex D-9",
+    "type": "academic",
+    "lat": 50.0677078,
+    "lon": 19.9098478
+  },
+  {
+    "id": "PAV_D10",
+    "building_code": "D-10",
+    "official_name_pl": "Pawilon Fizyki D-10 (WFiIS)",
+    "common_name": "Physics pavilion D-10 (WiFIS)",
+    "type": "academic",
+    "lat": 50.0669353,
+    "lon": 19.9130481
+  },
+  {
+    "id": "PAV_D11",
+    "building_code": "D-11",
+    "official_name_pl": "Pawilon Kawiory 26 D-11",
+    "common_name": "Kawiory 26 pavilion D-11",
+    "type": "academic",
+    "lat": 50.0672851,
+    "lon": 19.9123943
+  },
+  {
+    "id": "PAV_D12",
+    "building_code": "D-12",
+    "official_name_pl": "Dobudówka do Pawilonu Kawiory 40 D-12",
+    "common_name": "Annex to Kawiory 40 pavilion D-12",
+    "type": "academic",
+    "lat": 50.0677078,
+    "lon": 19.9098478
+  },
+  {
+    "id": "PAV_D13",
+    "building_code": "D-13",
+    "official_name_pl": "Lipsk D-13",
+    "common_name": "Lipsk building D-13",
+    "type": "academic",
+    "lat": 50.0710442,
+    "lon": 19.9068826
+  },
+  {
+    "id": "PAV_D14",
+    "building_code": "D-14",
+    "official_name_pl": "Pawilon Zarządzania D-14",
+    "common_name": "Management pavilion D-14",
+    "type": "academic",
+    "lat": 50.0703143,
+    "lon": 19.9065773
+  },
+  {
+    "id": "PAV_D15",
+    "building_code": "D-15",
+    "official_name_pl": "Cyfronet D-15",
+    "common_name": "Cyfronet D-15",
+    "type": "academic",
+    "lat": 50.0689563,
+    "lon": 19.9091866
+  },
+  {
+    "id": "PAV_D16",
+    "building_code": "D-16",
+    "official_name_pl": "ACMiN D-16",
+    "common_name": "ACMiN D-16",
+    "type": "academic",
+    "lat": 50.0676256,
+    "lon": 19.9110543
+  },
+  {
+    "id": "PAV_D17",
+    "building_code": "D-17",
+    "official_name_pl": "Centrum Informatyki D-17",
+    "common_name": "Computer Centre D-17",
+    "type": "academic",
+    "lat": 50.0680542,
+    "lon": 19.9125449
+  },
+  {
+    "id": "PAV_D18",
+    "building_code": "D-18",
+    "official_name_pl": "Hala maszyn Cyfronetu D-18",
+    "common_name": "Cyfronet machine hall D-18",
+    "type": "academic",
+    "lat": 50.068692,
+    "lon": 19.9090917
+  },
+  {
+    "id": "ADMIN_STUDENT_CAMPUS_MIASTECZKO",
+    "building_code": null,
+    "official_name_pl": "Zarząd Miasteczka Studenckiego AGH",
+    "common_name": "AGH Student Campus administration",
+    "type": "admin",
+    "lat": 50.067827,
+    "lon": 19.9092213
+  }
+]
