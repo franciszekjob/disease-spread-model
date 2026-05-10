@@ -37,11 +37,10 @@ def run_proxy(*, beta: float, seed0: int, replicates: int, horizon_hours: int) -
             rng_seed=seed0 + r * 9973,
             horizon_hours=horizon_hours,
             n_seed_exposed=0,
-            # Smaller pop for fast calibration; keep cohort divisibility.
+            # Smaller pop for fast calibration; students_per_class=100 ⇒ 40 cohorts for 4000 agents.
             n_residents=2_800,
             n_commuters=1_200,
-            n_cohorts=40,
-            cohort_size=100,
+            students_per_class=100,
         )
         m = AGHModel(config=cfg)
         index = m.agents_list[0]

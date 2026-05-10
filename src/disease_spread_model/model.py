@@ -10,7 +10,7 @@ from mesa.model import Model
 from mesa.time import BaseScheduler
 
 from disease_spread_model.agent import StudentAgent
-from disease_spread_model.config import SimConfig
+from disease_spread_model.config import SimConfig, resolved_n_cohorts
 from disease_spread_model.disease import HealthState, sample_draws_on_exposure
 from disease_spread_model.interventions import (
     effective_beta,
@@ -115,7 +115,7 @@ class AGHModel(Model):
         out: dict[int, bool] = {}
         if weekday >= 5:
             return out
-        for c in range(self.cfg.n_cohorts):
+        for c in range(resolved_n_cohorts(self.cfg)):
             cmap = self.cohort_lectures.get(c, {})
             if (weekday, hour) in cmap:
                 out[c] = roll_lecture_online(self.random, self.cfg.rho_online)

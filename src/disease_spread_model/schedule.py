@@ -6,7 +6,7 @@ import random
 from dataclasses import dataclass
 
 from disease_spread_model.agent import StudentAgent
-from disease_spread_model.config import SimConfig
+from disease_spread_model.config import SimConfig, resolved_n_cohorts
 from disease_spread_model.places import CampusMap
 
 
@@ -49,7 +49,7 @@ def build_cohort_lecture_map(
         raise ValueError("no academic buildings")
 
     out: dict[int, dict[tuple[int, int], str]] = {}
-    for c in range(cfg.n_cohorts):
+    for c in range(resolved_n_cohorts(cfg)):
         rng = random.Random(base_seed + 10_003 * c + 17)
         # Unique (weekday, hour) keys only; shuffle + slice cannot pick duplicates.
         slots: list[tuple[int, int]] = [(d, h) for d in range(5) for h in (8, 9, 10, 11, 14, 15)]

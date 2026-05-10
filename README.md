@@ -4,7 +4,7 @@ Agent-based model of infectious disease spread among AGH students using [Mesa](h
 
 ## Features
 
-- ~7k students: dorm residents (squads of 4) + commuters; 100 cohorts of 70
+- ~7k students: dorm residents (squads of 4) + commuters; **280** cohorts of **25** (``students_per_class``; quotas split res/com across cohorts).
 - Hourly ticks, SEIR + asymptomatic (`S → E → Ia/Is → R`); Ia infectiousness scaled by `beta_asymptomatic_factor` (default 0.5 vs Is)
 - Places from `src/disease_spread_model/places.json` (dorms, pavilions, Miasteczko)
 - Interventions: online lecture probability, social distancing (lectures + Miasteczko), symptom & squad quarantine, Thursday Miasteczko “curfew” factor

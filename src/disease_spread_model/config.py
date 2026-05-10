@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
@@ -10,8 +11,8 @@ class SimConfig:
     # --- Population ---
     n_residents: int = 4_900
     n_commuters: int = 2_100
-    n_cohorts: int = 100
-    cohort_size: int = 70  # must equal n_residents // n_cohorts + n_commuters // n_cohorts
+    # Target cohort/lecture-bucket occupancy; drives ``resolved_n_cohorts`` (+ quota split in population).
+    students_per_class: int = 25
 
     # --- Dorms (derived capacity = n_dorms * floors_per_dorm * squads_per_floor * 4) ---
     n_dorms: int = 20
@@ -68,6 +69,38 @@ class SimConfig:
 
     # --- Outputs ---
     figures_dir: str = "figures"
+
+
+def cohort_quota_lists(cfg: SimConfig, n_cohorts: int) -> tuple[list[int], list[int]]:
+    """Residents and commuters per cohort index (extra residents: low IDs; extra commuters: high IDs)."""
+    nr, nc = cfg.n_residents, cfg.n_commuters
+    r_b, r_x = divmod(nr, n_cohorts)
+    c_b, c_x = divmod(nc, n_cohorts)
+    rs = [r_b + (1 if i < r_x else 0) for i in range(n_cohorts)]
+    cs = [c_b + (1 if i >= n_cohorts - c_x else 0) for i in range(n_cohorts)]
+    return rs, cs
+
+
+def resolved_n_cohorts(cfg: SimConfig) -> int:
+    """Cohort count: at least ceil(pop / students_per_class); bump if quotas would overlap or exceed cap."""
+    total = cfg.n_residents + cfg.n_commuters
+    n = max(1, math.ceil(total / cfg.students_per_class))
+    cap = cfg.students_per_class
+    # Increment `n` until remainder tails stay disjoint (`r_x + c_x <= n`) and cohort totals ≤ cap.
+    while True:
+        rs, cs = cohort_quota_lists(cfg, n)
+        _, r_x = divmod(cfg.n_residents, n)
+        _, c_x = divmod(cfg.n_commuters, n)
+        if sum(rs) != cfg.n_residents or sum(cs) != cfg.n_commuters:
+            n += 1
+            continue
+        if r_x + c_x > n:
+            n += 1
+            continue
+        if max(r + c for r, c in zip(rs, cs)) > cap:
+            n += 1
+            continue
+        return n
 
 
 def flu_like() -> SimConfig:

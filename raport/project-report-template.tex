@@ -22,7 +22,6 @@
 \usepackage{indentfirst}
 \usepackage{caption}
 \usepackage{listings}
-\usepackage[ruled,linesnumbered,lined]{algorithm2e}
 \usepackage[svgnames]{xcolor}
 \usepackage{inconsolata}
 \usepackage{fancyhdr}
@@ -85,8 +84,6 @@ backend=biber]{biblatex}
     showtabs=false,
     tabsize=2
 }
-
-\SetAlgorithmName{\LangAlgorithm}{\LangAlgorithmRef}{\LangListOfAlgorithms}
 
 \renewcommand{\lstlistingname}{\LangListing}
 \renewcommand\lstlistlistingname{\LangListOfListings}
@@ -417,31 +414,39 @@ Published on 16 March 2020, Report~9 by Ferguson et al.~\cite{ferguson2020report
 \subsection{Research problem}
 \label{sec:problem}
 
-The objective of this work is to reproduce, in simulation, how a respiratory pathogen with influenza-like timing would propagate through the student population of AGH University of Science and Technology, and to quantify how different interventions reshape that propagation. The setting is one where compartmental models are particularly ill-suited. The population on campus is small enough that stochastic effects matter (a few thousand residents and roughly half as many commuters again). Dorm life concentrates very close contact in tight, long-lived sub-populations of four students per room. A culturally distinct weekly event, \emph{czwartek studencki} (the Polish term for ``student Thursday''), creates a recurring surge of high-density mixing in the Miasteczko Studenckie area. None of these features can be reproduced by a well-mixed differential equation, since they rely on persistent identity (who lives with whom) and on a heterogeneous schedule (when each student is exposed to each contact layer). The pathogen of interest is parametrised as flu-like, with a latent period of one to two days and an infectious period of four to six days, partly asymptomatic. The campus geography is taken from the actual AGH layout. The goal is a model that is faithful enough at the level of who-meets-whom for intervention experiments to be meaningful.
+We simulate a flu-like respiratory pathogen through AGH students and compare interventions. Compartmental mass-action models are a poor fit: the campus population is small enough that randomness matters, and contacts depend on who shares a dorm suite and when people attend lectures or social events. On-site dormitory living groups four students in one dorm suite (typically two doubles with a shared bathroom and kitchenette), yielding sustained close contact through shared spaces and adjoining bedrooms; \emph{czwartek studencki} (``student Thursday'') adds a weekly spike of mixing in Miasteczko Studenckie. The disease is parametrised with latent periods of about one to two days, infectious periods of about four to six days, and a share of asymptomatic cases; sites follow the real campus layout.
 
 \subsection{Model overview}
 \label{sec:overview}
 
-The proposed solution is a discrete-time, stochastic, location-driven agent-based simulation implemented in Python on top of the Mesa framework~\cite{kazil2020mesa}. Each student is represented as an autonomous agent carrying a health state and a small number of structural attributes (kind, cohort, dormitory address). Simulation time advances in steps of one hour. At each step three things happen in order. First, every agent is placed into exactly one \emph{mixing bucket}, derived from the current weekday and hour together with the agent's structural attributes; the bucket represents the set of other agents this agent is in close contact with during the current hour. Second, transmission is computed independently inside each bucket using a frequency-dependent chain-binomial rule, with infectious agents drawn from both the symptomatic and the asymptomatic compartment. Third, the disease clock of every infected agent is advanced and the resulting state transitions are applied, including a reactive layer that places newly symptomatic agents (and, when enabled, their roommates) into quarantine.
+The model is a stochastic, hourly, location-driven ABM in Python with Mesa~\cite{kazil2020mesa}. Each student is an agent (health state plus role, cohort, and dorm identifiers where relevant). Each step:
+\begin{itemize}
+    \item Assign every agent to exactly one mixing bucket for that weekday and hour (who they meet).
+    \item Run transmission inside each bucket with a frequency-dependent chain-binomial rule, counting both symptomatic and asymptomatic infectors.
+    \item Advance disease clocks, apply state changes, and run reactive quarantine when agents turn symptomatic (and optionally their squadmates).
+\end{itemize}
 
-The remainder of this section describes the model in five parts: the campus and the population that lives on it (Section~\ref{sec:campus-population}), the schedule that determines who shares a bucket with whom (Section~\ref{sec:schedule-buckets}), the disease progression rules (Section~\ref{sec:disease-progression}), the transmission law (Section~\ref{sec:transmission}), and the available interventions (Section~\ref{sec:interventions}). The full simulation loop is summarised in Algorithm~\ref{alg:hourly-step}, and the values of all parameters are listed in Table~\ref{tab:params}.
+The rest of the section covers campus and population (Section~\ref{sec:campus-population}), schedules (Section~\ref{sec:schedule-buckets}), disease progression (Section~\ref{sec:disease-progression}), transmission (Section~\ref{sec:transmission}), interventions (Section~\ref{sec:interventions}), the hourly loop (Section~\ref{sec:sim-loop}), and parameters (Table~\ref{tab:params}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Campus and population}
 \label{sec:campus-population}
 
-The physical campus is loaded from a JSON file listing 59 geolocated places, each tagged with a type. The simulation uses 20 dormitories of the Miasteczko Studenckie, 36 academic buildings (lecture pavilions, the U-1 library, smaller research pavilions) and one explicit recreational node, treated as the social epicentre of the Miasteczko area. Figure~\ref{fig:campus-map} shows the resulting geometry. The recreational node sits among the dormitories, while academic pavilions form a contiguous block to the east of the dorm cluster.
+The synthetic population is anchored to a campus map with the following structure:
+\begin{itemize}
+    \item 59 geolocated sites: 20 Miasteczko dormitories, 36 academic buildings (including U-1), and one recreational node used as the Miasteczko social hub. Figure~\ref{fig:campus-map} shows the layout (recreation with dorms, teaching buildings to the east).
+    \item Residents: 4{,}900 on-site students; commuters: 2{,}100 who only appear during lectures and Miasteczko hours.
+    \item Resident hierarchy (Figure~\ref{fig:nested-structure}): squads of four share one dorm suite (typically two doubles and shared sanitary/kitchen space); seven squads per floor and ten floors per dorm, 20 dorms. Squad is the tightest mixing unit, floor the next; whole dorms are never one bucket. Residents spread as evenly as integer constraints allow.
+    \item 280 cohorts of 25 students, shared weekly timetable; scheduled lectures mix each cohort in academic buildings, carrying infection across housing. Resident cohort IDs are assigned independently of dorm and squad.
+    \item Resident agents store dorm, floor, squad index, and cohort; commuters store cohort only.
+\end{itemize}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{images/agh_campus.pdf}
-\caption{AGH simulation sites projected to local east/north metres. Each marker shows one geolocated place loaded from \texttt{places.json}: 20 dormitories of the Miasteczko Studenckie, 36 academic buildings, and one recreational node treated as the Miasteczko core.}
+\caption{AGH simulation sites projected to local east/north metres. Each marker is one geolocated site: 20 dormitories of the Miasteczko Studenckie, 36 academic buildings, and one recreational node treated as the Miasteczko core.}
 \label{fig:campus-map}
 \end{figure}
-
-The population consists of two kinds of students. Residents (4{,}900 students) live on campus in dormitory rooms and constitute the structural backbone of the contact graph; their day-to-day life is dominated by close-contact mixing in their dormitory. Commuters (2{,}100 students) live off campus and only enter the campus contact graph during lectures and the Miasteczko social periods.
-
-Residents are nested into a strict three-level structure, illustrated in Figure~\ref{fig:nested-structure}. The atomic unit is the \emph{squad}, a group of four students sharing one room. Squads are stacked into floors of seven squads each (28 residents per floor), and floors are stacked into dormitories of ten floors (up to 280 residents per dormitory). The 4{,}900 residents are distributed across the 20 dormitories as evenly as the divisibility constraints allow, with every squad guaranteed to be exactly four students. This nesting reappears in the transmission model: a squad is the tightest mixing bucket, an entire floor is a looser bucket, and dormitories never mix as a single unit.
 
 \begin{figure}[!htbp]
 \centering
@@ -467,24 +472,20 @@ Residents are nested into a strict three-level structure, illustrated in Figure~
 \draw[->, >=latex, thick, dashed, draw=gray!70] (2.7, 2.05) -- (3.95, 2.05);
 \draw[->, >=latex, thick, dashed, draw=gray!70] (7.65, 2.15) -- (9.05, 2.15);
 \end{tikzpicture}
-\caption{Nested resident structure. Each of the 20 dormitories contains ten floors, every floor contains seven squads, and every squad is four students sharing one room. The same nesting determines the two densest dorm-related mixing buckets in Section~\ref{sec:schedule-buckets}.}
+\caption{Nested resident structure. Each of the 20 dormitories contains ten floors, every floor contains seven squads, and every squad is four students sharing one dorm suite (typically two doubles with shared bathroom and kitchenette). The same nesting determines the two densest dorm-related mixing buckets in Section~\ref{sec:schedule-buckets}.}
 \label{fig:nested-structure}
 \end{figure}
-
-Orthogonally to the dormitory structure, every student (resident or commuter) is assigned to one of 100 \emph{cohorts} of 70 students each. A cohort represents a study group that follows a shared weekly lecture schedule. Each cohort contains 49 residents and 21 commuters, in the same 7:3 ratio as the overall population. Cohorts cut across dormitories and across floors: two roommates may or may not belong to the same cohort. This is what couples the dormitory contact graph to the lecture contact graph, and it is the mechanism by which a chain of infection escapes from a single floor.
-
-Resident agents therefore carry four identifiers (dormitory, floor, squad on floor, cohort), which together pin them to a specific room and a specific lecture timetable. Commuter agents carry only a cohort identifier; their off-campus address is irrelevant because they only enter the contact graph when present on campus.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Daily schedule and mixing buckets}
 \label{sec:schedule-buckets}
 
-For every (agent, hour) pair the schedule resolves a unique mixing bucket. Buckets are the unit at which transmission is computed: two agents have a non-zero chance of infecting one another at hour $t$ if and only if they are assigned to the same bucket at that hour. Five active bucket kinds and one inactive kind are defined:
+Each (agent, hour) maps to one bucket. Two agents can transmit in an hour only if they share a bucket. Active kinds:
 
 \begin{itemize}
-    \item \texttt{squad}: the four residents sharing one room.
+    \item \texttt{squad}: the four residents assigned to one dorm suite (shared bathroom/kitchenette and adjacent bedrooms).
     \item \texttt{floor}: all 28 residents of a single floor, mixing during daytime hours when not in lecture.
-    \item \texttt{lecture}: the 70 students of one cohort attending a scheduled hour in a specific academic building.
+    \item \texttt{lecture}: the 25 students of one cohort in a scheduled hour in a given academic building.
     \item \texttt{miasteczko\_normal}: students who choose to spend a weekday evening in the Miasteczko Studenckie social area.
     \item \texttt{miasteczko\_thursday}: the same area during the \emph{czwartek studencki} surge.
     \item \texttt{off}: the inactive bucket, used for commuters when they are off campus and for any agent currently quarantined out of campus.
@@ -496,7 +497,7 @@ The typical occupancy of each active bucket kind is sketched in Figure~\ref{fig:
 \centering
 \resizebox{0.97\textwidth}{!}{%
 \begin{tikzpicture}[font=\small,
-  pcap/.style={align=center, text width=2.7cm, anchor=north}]
+  pcap/.style={align=center, text width=2.3cm, anchor=north, font=\footnotesize}]
 \draw[fill=gray!5, rounded corners=3pt] (0, -1.0) rectangle (2.4, 1.0);
 \foreach \xy in {(0.95, 0.15), (1.25, 0.4), (1.4, -0.05), (1.05, -0.25)} {
   \filldraw[fill=blue!55, draw=black!60] \xy circle (0.10);
@@ -514,47 +515,55 @@ The typical occupancy of each active bucket kind is sketched in Figure~\ref{fig:
 \node[pcap] at (4.4, -1.05) {\texttt{floor}\\$n = 28$};
 
 \draw[fill=gray!5, rounded corners=3pt] (6.4, -1.0) rectangle (8.8, 1.0);
-\foreach \r in {0,...,6} {
-  \foreach \c in {0,...,9} {
-    \pgfmathsetmacro{\xc}{6.58 + 0.22*\c}
-    \pgfmathsetmacro{\yc}{-0.55 + 0.18*\r}
-    \filldraw[fill=orange!60, draw=black!40] (\xc, \yc) circle (0.04);
+\foreach \r in {0,...,4} {
+  \foreach \c in {0,...,4} {
+    \pgfmathsetmacro{\xc}{7.6 - 2*0.38 + 0.38*\c}
+    \pgfmathsetmacro{\yc}{-2*0.38 + 0.38*\r}
+    \filldraw[fill=orange!60, draw=black!40] (\xc, \yc) circle (0.06);
   }
 }
-\node[pcap] at (7.6, -1.05) {\texttt{lecture}\\$n = 70$ (one cohort)};
+\node[pcap] at (7.6, -1.05) {\texttt{lecture}\\$n = 25$ (one cohort)};
 
 \draw[fill=gray!5, rounded corners=3pt] (9.6, -1.0) rectangle (12.0, 1.0);
-\foreach \xy in {(9.95,0.35),(10.2,0.55),(10.1,-0.15),(10.4,0.05),(10.6,0.4),(10.7,-0.35),(11.0,-0.05),(11.15,0.5),(11.3,0.2),(11.35,-0.4),(10.0,-0.45),(10.9,0.55),(10.35,-0.55),(11.2,-0.5)} {
-  \filldraw[fill=teal!55, draw=black!40] \xy circle (0.07);
+\foreach \a in {0,60,...,300} {
+  \pgfmathsetmacro{\xn}{10.8 + 0.38*cos(\a)}
+  \pgfmathsetmacro{\yn}{0.38*sin(\a)}
+  \filldraw[fill=teal!55, draw=black!40] (\xn, \yn) circle (0.07);
 }
-\node[pcap] at (10.8, -1.05) {\texttt{miasteczko\_normal}\\variable size};
+\foreach \a in {30,90,...,330} {
+  \pgfmathsetmacro{\xn}{10.8 + 0.72*cos(\a)}
+  \pgfmathsetmacro{\yn}{0.72*sin(\a)}
+  \filldraw[fill=teal!55, draw=black!40] (\xn, \yn) circle (0.07);
+}
+\filldraw[fill=teal!55, draw=black!40] (10.8, 0) circle (0.07);
+\node[pcap] at (10.8, -1.05) {\resizebox{2.15cm}{!}{\texttt{miasteczko\_normal}}\\normal evening};
 
 \draw[fill=gray!5, rounded corners=3pt] (12.8, -1.0) rectangle (15.2, 1.0);
 \foreach \r in {0,...,5} {
   \foreach \c in {0,...,9} {
-    \pgfmathsetmacro{\xc}{12.98 + 0.22*\c}
-    \pgfmathsetmacro{\yc}{-0.65 + 0.22*\r}
+    \pgfmathsetmacro{\xc}{14 - 4.5*0.22 + 0.22*\c}
+    \pgfmathsetmacro{\yc}{-2.5*0.22 + 0.22*\r}
     \filldraw[fill=red!55, draw=black!40] (\xc, \yc) circle (0.045);
   }
 }
-\node[pcap] at (14.0, -1.05) {\texttt{miasteczko\_thursday}\\surge};
+\node[pcap] at (14.0, -1.05) {\resizebox{2.15cm}{!}{\texttt{miasteczko\_thursday}}\\Thu.\ surge};
 \end{tikzpicture}}
-\caption{Schematic of the five active mixing-bucket kinds. Each panel sketches the typical occupancy of one bucket. Bucket size sets the denominator $n-1$ in Equation~\eqref{eq:reed-frost}, and bucket kind selects the multiplier $m_k$ in Equation~\eqref{eq:beta-eff}.}
+\caption{Schematic of the five active mixing-bucket kinds. Each panel sketches the typical occupancy of one bucket.}
 \label{fig:bucket-panels}
 \end{figure}
 
-The weekly schedule that maps each hour to a bucket kind is summarised in Figure~\ref{fig:weekly-schedule}. Its main features are the following.
+Figure~\ref{fig:weekly-schedule} outlines the week. Rules:
 
 \begin{itemize}
-    \item \emph{Lecture hours.} Six fixed slots per weekday (08:00, 09:00, 10:00, 11:00, 14:00, 15:00) are reserved for lectures. Each cohort is assigned 20 lecture hours per week drawn uniformly at random from this pool of 30 slots, together with a random academic building per slot. When a cohort has a lecture at $(d, h)$, all 70 of its students join the corresponding \texttt{lecture} bucket in that building.
-    \item \emph{Weekday daytime without lecture.} Residents not currently in a lecture default to their \texttt{floor} bucket. Commuters default to \texttt{off}.
-    \item \emph{Weekday evenings.} On Monday to Friday between 18:00 and 22:00, each resident independently joins \texttt{miasteczko\_normal} with probability $p_{r,\mathrm{eve}} = 0.15$, otherwise falls back to \texttt{floor}. Each commuter joins with probability $p_{c,\mathrm{eve}} = 0.05$, otherwise stays \texttt{off}.
-    \item \emph{Thursday surge.} On Thursday 20:00--23:59 and the carry-over hours Friday 00:00--01:59, the same draw is performed against substantially higher fractions: $p_{r,\mathrm{thu}} = 0.60$ for residents and $p_{c,\mathrm{thu}} = 0.25$ for commuters joining \texttt{miasteczko\_thursday}. The surge overrides the night-sleep assignment that would otherwise apply.
-    \item \emph{Night.} Outside the Thursday surge, hours 22:00--07:59 send all residents to their \texttt{squad} bucket and all commuters to \texttt{off}.
-    \item \emph{Weekend.} Commuters spend Saturday and Sunday entirely in \texttt{off}. Residents stay in their \texttt{squad} bucket at night and their \texttt{floor} bucket during the day, with no lectures and no Miasteczko draw.
+    \item Lecture hours: six fixed slots on weekdays (08:00, 09:00, 10:00, 11:00, 14:00, 15:00). Each cohort draws 20 hours per week uniformly from those 30 slots, each with a random building. At $(d,h)$ all cohort members use that hour's \texttt{lecture} bucket ($n\leq 25$).
+    \item Weekday daytime without lecture: residents use \texttt{floor}; commuters use \texttt{off}.
+    \item Weekday evenings (Monday to Friday, 18:00 to 22:00): residents enter \texttt{miasteczko\_normal} with probability $p_{r,\mathrm{eve}} = 0.15$, else \texttt{floor}; commuters with $p_{c,\mathrm{eve}} = 0.05$, else \texttt{off}.
+    \item Thursday surge: from Thursday 20:00 to 23:59 and Friday 00:00 to 01:59 the draw uses $p_{r,\mathrm{thu}} = 0.60$, $p_{c,\mathrm{thu}} = 0.25$ for \texttt{miasteczko\_thursday}, overriding night assignment.
+    \item Night (outside that surge): 22:00 to 07:59 sends residents to \texttt{squad}, commuters to \texttt{off}.
+    \item Weekend: commuters stay \texttt{off}; residents alternate \texttt{squad} at night, \texttt{floor} by day, no lectures or Miasteczko draw.
 \end{itemize}
 
-The Thursday fraction has an empirical anchor in AGH culture: \emph{czwartek studencki} routinely draws a large share of campus residents into a dense outdoor mixing event. In the model the event is implemented as a high attendance probability into a single \texttt{miasteczko\_thursday} bucket, with a different per-contact transmission multiplier than the ordinary evening (Section~\ref{sec:transmission}). By construction the buckets at any given hour partition the population: every agent belongs to exactly one bucket.
+\emph{Czwartek studencki} is implemented as that high attendance block and a separate transmission multiplier (Section~\ref{sec:transmission}). Buckets partition agents each hour.
 
 \begin{figure}[!htbp]
 \centering
@@ -646,7 +655,7 @@ The Thursday fraction has an empirical anchor in AGH culture: \emph{czwartek stu
   \node[anchor=west] at (\xl+0.55, \legY+0.2) {\lab};
 }
 \end{tikzpicture}}
-\caption{Weekly schedule by role. Each row covers seven days of 24 hourly cells. Lecture windows (orange) cover the six daily slots from which each cohort draws 20 hours per week; cohorts without a lecture in a given slot fall back to the floor bucket (residents) or to off-campus (commuters). The red blocks on Thursday 20:00--23:59 and Friday 00:00--01:59 implement the \emph{czwartek studencki} surge.}
+\caption{Weekly schedule by role. Each row is seven days of hourly cells. Orange: lecture windows from which cohorts draw 20 hours; residents without a lecture use \texttt{floor}, commuters \texttt{off}. Red: Thursday 20:00 to 23:59 and Friday 00:00 to 01:59 for \emph{czwartek studencki}.}
 \label{fig:weekly-schedule}
 \end{figure}
 
@@ -654,7 +663,11 @@ The Thursday fraction has an empirical anchor in AGH culture: \emph{czwartek stu
 \subsection{Disease progression}
 \label{sec:disease-progression}
 
-The health state of an agent at any time takes one of five values: $S$ (susceptible), $E$ (exposed but not yet infectious), $I_a$ (infectious without symptoms), $I_s$ (infectious with symptoms), and $R$ (recovered or removed). The transitions are illustrated in Figure~\ref{fig:state-diagram}. Splitting infectious into $I_a$ and $I_s$ reflects two well-known features of respiratory infections: a non-trivial fraction of cases never develop noticeable symptoms, and asymptomatic infections still contribute to transmission, although at a reduced per-contact rate.
+Disease progression uses discrete compartments and two infectious branches:
+\begin{itemize}
+    \item States: $S$, $E$, $I_a$, $I_s$, $R$ (see Figure~\ref{fig:state-diagram}).
+    \item Asymptomatic branch $I_a$ keeps some transmission while avoiding symptoms; symptomatic $I_s$ drives isolation later.
+\end{itemize}
 
 \begin{figure}[!htbp]
 \centering
@@ -687,7 +700,7 @@ The health state of an agent at any time takes one of five values: $S$ (suscepti
 \label{fig:state-diagram}
 \end{figure}
 
-The transitions are controlled entirely by per-agent clocks that are drawn at the moment of exposure. When an agent in $S$ is infected during the bucket transmission step (Section~\ref{sec:transmission}), three random variables are sampled and stored on the agent:
+When a susceptible agent becomes exposed, draw $T_E$, $T_I$, and the asymptomatic flag; store them until the clock fires.
 
 \begin{itemize}
     \item the latent duration $T_E \sim \mathrm{Uniform}\{24, 25, \dots, 48\}$ hours, used as the time spent in $E$;
@@ -710,13 +723,13 @@ I_a, I_s &\xrightarrow{\,T_I\,} R.
 \label{eq:state-machine}
 \end{equation}
 
-Once an agent enters $R$ it stays there for the rest of the simulation: reinfection within the simulated horizon is not modelled. Choosing uniform distributions for $T_E$ and $T_I$, rather than the gamma or log-normal distributions typical in continuous models, is a deliberate simplification justified by the hourly time resolution and by the fact that the outbreak shape is sensitive to the mean and dispersion of the infectious period, both of which are reproduced.
+Agents in $R$ stay there; no reinfection in the horizon. $T_E$ and $T_I$ are discrete uniforms at hourly resolution to match the time step while preserving plausible means and spread.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Transmission}
 \label{sec:transmission}
 
-Transmission is computed once per hour and independently inside each bucket. Within a single bucket $B$ of $n = |B|$ members, let $\mathcal{S}(B)$ denote the set of susceptible members and $\mathcal{I}_a(B), \mathcal{I}_s(B)$ the sets of asymptomatic and symptomatic infectious members. The effective number of infectious sources is
+Transmission is hourly and independent per bucket. In bucket $B$, $|B| = n$, with susceptible set $\mathcal{S}(B)$ and infectious sets $\mathcal{I}_a(B)$, $\mathcal{I}_s(B)$, define
 
 \begin{equation}
 I_{\mathrm{eff}}(B) \;=\; |\mathcal{I}_s(B)| \;+\; f_a \cdot |\mathcal{I}_a(B)|,
@@ -730,95 +743,52 @@ p_{\mathrm{inf}}(B) \;=\; 1 - \exp\!\left(-\,\beta_{\mathrm{eff}}(B) \cdot \frac
 \label{eq:reed-frost}
 \end{equation}
 
-The dependence on $1/(n-1)$ makes the law frequency-dependent: doubling the bucket size while keeping the fraction of infectious agents constant leaves $p_{\mathrm{inf}}$ unchanged. This matches the intuition that an individual's per-hour exposure is bounded by the number of distinct people they can meaningfully interact with, even in a large room. In the degenerate case $n < 2$ or $\mathcal{I}_s(B) = \mathcal{I}_a(B) = \emptyset$ or $\mathcal{S}(B) = \emptyset$, the bucket contributes no new infections.
-
-The effective transmission rate $\beta_{\mathrm{eff}}(B)$ depends on the bucket kind $k$ and on the global social distancing factor $d \in (0, 1]$ that can be set as an intervention. Specifically,
+The factor $1/(n-1)$ makes infection probability scale with the fraction infectious, not raw headcount, so doubling $n$ in a bucket while keeping prevalence similar leaves risk similar. If $n < 2$, there are no infectors, or no susceptibles, the bucket adds no cases.
 
 \begin{equation}
 \beta_{\mathrm{eff}}(B) \;=\; \beta_0 \cdot m_k \cdot d_k,
 \label{eq:beta-eff}
 \end{equation}
 
-where $\beta_0 = 0.42\ \mathrm{h^{-1}}$ is the base hourly transmission rate, $m_k$ is a kind-specific multiplier listed in Table~\ref{tab:params}, and $d_k = d$ for $k \in \{\texttt{lecture}, \texttt{miasteczko\_normal}, \texttt{miasteczko\_thursday}\}$ while $d_k = 1$ otherwise. Distancing therefore lowers transmission in public, scheduled and social settings, but leaves dormitory mixing untouched. This reflects the practical limits on enforcing distancing inside a shared room.
+Here $\beta_0$ is the base hourly rate (Table~\ref{tab:params}), $m_k$ is the bucket kind multiplier, and $d_k = d$ only for \texttt{lecture}, \texttt{miasteczko\_normal}, and \texttt{miasteczko\_thursday}; dorm buckets use $d_k = 1$.
 
-The multipliers calibrate the qualitative ordering of contact intensity. The \texttt{squad} bucket has $m = 1.00$, the highest multiplier, because four students share a room for many hours and contact is essentially continuous. The \texttt{floor} bucket has $m = 0.25$, reflecting the more diffuse, intermittent contact in shared hallways and kitchens. The \texttt{lecture} bucket has $m = 0.15$, lower still, because lecture halls seat students apart for one to two hours at a time. The two Miasteczko buckets have the smallest base multipliers ($0.10$ and $0.20$) but compensate via their larger headcount and via the high-density nature of the social event.
-
-A useful sanity check on $\beta_0$ is the implied basic reproduction number. Under Equation~\eqref{eq:reed-frost}, a single infected agent placed in an otherwise susceptible population generates an expected number of secondary infections approximately equal to
+Ordering of $m_k$ reflects contact intensity: squad 1.00, floor 0.25, lecture 0.15, Miasteczko normal 0.10, Thursday surge 0.20 (see table).
 
 \begin{equation}
 R_0 \;\approx\; \beta_0 \cdot \overline{m} \cdot \mathbb{E}[T_I],
 \label{eq:r0}
 \end{equation}
 
-where $\overline{m}$ is the contact-weighted average of $m_k$ across the buckets the infected agent visits during $T_I$. A target value $R_0 \approx 1.8$ corresponds to a flu-like outbreak with sustained but not explosive growth. The base rate $\beta_0$ is selected by sweeping a small grid of candidates with the helper script \texttt{scripts/calibrate\_beta.py} and picking the value whose empirical attack rate matches the target. The value used throughout this work is $\beta_0 = 0.42\ \mathrm{h^{-1}}$.
+with $\overline{m}$ the time-average multiplier along an infectious trajectory. We target $R_0 \approx 1.8$ and set $\beta_0 = 0.42\ \mathrm{h^{-1}}$ via a small grid search in \texttt{scripts/calibrate\_beta.py} to match the empirical attack rate.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Interventions}
 \label{sec:interventions}
 
-The model exposes three policy parameters that act before any case is reported, and two reactive triggers that fire when an agent develops symptoms. The three policy parameters are:
+Three proactive scalars and two symptom-driven rules:
 
 \begin{itemize}
-    \item \emph{Online lecture fraction} $\rho_{\mathrm{online}} \in [0, 1]$. For each (cohort, hour) pair containing a scheduled lecture, that lecture is independently moved online with probability $\rho_{\mathrm{online}}$. When the lecture is moved online, the corresponding 70-student bucket is dissolved: residents fall back to their \texttt{floor} bucket and commuters to \texttt{off}. Setting $\rho_{\mathrm{online}} = 1$ closes all in-person lectures, which is the analogue of a full school-layer closure in Covasim~\cite{kerr2021covasim}.
-    \item \emph{Social distancing factor} $d \in (0, 1]$. Multiplies $\beta_{\mathrm{eff}}$ in the lecture and Miasteczko buckets only, as defined in Equation~\eqref{eq:beta-eff}. This models the reduced per-contact transmission attributable to masks, increased spacing, and improved ventilation in public settings, without affecting transmission inside a shared dorm room.
-    \item \emph{Miasteczko curfew factor} $c \in [0, 1]$. Multiplies the Thursday surge attendance probabilities (both resident and commuter), modelling a temporary local restriction on the event without changing per-contact transmission rates.
+    \item $\rho_{\mathrm{online}} \in [0, 1]$: each scheduled (cohort, hour) lecture goes online independently; online lectures drop the \texttt{lecture} bucket (residents to \texttt{floor}, commuters to \texttt{off}). $\rho_{\mathrm{online}} = 1$ closes in-person lectures (compare school closure in Covasim~\cite{kerr2021covasim}).
+    \item $d \in (0, 1]$ scales $\beta_{\mathrm{eff}}$ in lecture and Miasteczko buckets (Equation~\eqref{eq:beta-eff}), not in dorms.
+    \item $c \in [0, 1]$ scales Thursday surge attendance only.
 \end{itemize}
 
-The reactive layer fires once per agent, on the transition from $E$ to $I_s$:
+On $E \to I_s$:
 
 \begin{itemize}
-    \item Self-quarantine. With probability $\sigma_{\mathrm{self}} = 0.75$, the newly symptomatic agent is placed in self-quarantine for the next 5 days. While quarantined, the agent's bucket assignment is overridden by its \texttt{squad} bucket if it is a resident (which still permits same-room transmission, since roommates are not separated) or by \texttt{off} if it is a commuter.
-    \item Squad quarantine. If enabled, each of the agent's three roommates is independently placed in quarantine with probability $\sigma_{\mathrm{squad}} = 0.85$ for the same 5 days. This serves as the analogue of household contact tracing in larger models.
+    \item Self-quarantine with probability $\sigma_{\mathrm{self}} = 0.75$ for five days: residents stay on their \texttt{squad} assignment (squadmates still mix); commuters go to \texttt{off}.
+    \item Squad quarantine (optional): each squadmate enters quarantine with $\sigma_{\mathrm{squad}} = 0.85$ for the same five days.
 \end{itemize}
 
-The reactive triggers are fired immediately after the disease-clock advance in each hourly step, so a roommate placed into quarantine in hour $t$ is already off the lecture and Miasteczko layers from hour $t+1$ onwards. Asymptomatic agents do not trigger either layer, which is the main reason the asymptomatic fraction $p_{\mathrm{asymp}}$ and the asymptomatic transmissibility $f_a$ together determine how effective contact tracing can possibly be.
+Quarantine starts right after the hourly disease update, so from hour $t+1$ those agents leave lecture and Miasteczko buckets. Asymptomatic infections never launch these rules, so $p_{\mathrm{asymp}}$ and $f_a$ cap how much tracing can achieve.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Simulation loop}
 \label{sec:sim-loop}
 
-Each simulation step represents one hour of campus life. The full sequence is summarised in Algorithm~\ref{alg:hourly-step}. Every agent is first placed into its current bucket; transmission is sampled inside each bucket using Equation~\eqref{eq:reed-frost}; the disease clock of every infected agent is advanced; quarantine counters are decremented; and any newly symptomatic agent triggers self-isolation and, where applicable, squad quarantine. The model is run for a horizon of 100 days (2{,}400 hourly steps), starting from $n_{\mathrm{seed}} = 5$ exposed agents drawn uniformly at random from the population. The complete parameter set used throughout this report is collected in Table~\ref{tab:params}.
+One clock hour per iteration. Each agent is assigned a mixing bucket for that hour; within every non-\texttt{off} bucket with at least two members and both susceptibles and infectors, new exposures are drawn with Equation~\eqref{eq:reed-frost}. Clocks for $E$, $I_a$, and $I_s$ and quarantine timers advance one hour. Agents who become symptomatic in that hour trigger the isolation rules in Section~\ref{sec:interventions} (and optional squad quarantine).
 
-\begin{algorithm}[!htbp]
-\SetKwInOut{Input}{input}
-\SetKwData{Locs}{loc}\SetKwData{Buckets}{buckets}\SetKwData{Kind}{kind}
-\SetKwData{Health}{health}\SetKwData{Beff}{$\beta_{\mathrm{eff}}$}\SetKwData{Ieff}{$I_{\mathrm{eff}}$}
-\SetKwData{Newly}{newly\_symptomatic}
-\SetKwFunction{ResolveLoc}{resolveLocation}\SetKwFunction{SampleDraws}{sampleDraws}
-\SetKwFunction{Expose}{expose}
-\SetKwFunction{SelfQuar}{startSelfQuarantine}\SetKwFunction{SquadQuar}{startSquadQuarantine}
-\Input{Population $\mathcal{A}$, current hour $t$, configuration $\Theta$}
-\BlankLine
-$(d, h) \leftarrow$ weekday and hour-of-day from $t$\;
-\ForEach{$a \in \mathcal{A}$}{
-  $\Locs[a] \leftarrow \ResolveLoc(a, d, h, \Theta)$\;
-}
-Group agents into buckets $\Buckets$ by \Locs\;
-\ForEach{bucket $B \in \Buckets$ with $\Kind(B) \ne \mathrm{off}$}{
-  $n \leftarrow |B|$\;
-  \If{$n < 2$ \KwSty{or} no susceptible \KwSty{or} no infectious in $B$}{\textbf{continue}\;}
-  $\Ieff \leftarrow |\mathcal{I}_s \cap B| + f_a \cdot |\mathcal{I}_a \cap B|$\;
-  $\Beff \leftarrow \beta_0 \cdot m_{\Kind(B)} \cdot d_{\Kind(B)}$\;
-  $p \leftarrow 1 - \exp\bigl(-\Beff \cdot \Ieff / (n-1)\bigr)$\;
-  \ForEach{susceptible $a \in B$}{
-    \If{$\mathrm{Bernoulli}(p)$}{
-      $\mathrm{draws} \leftarrow \SampleDraws(\Theta)$\;
-      $\Expose(a, \mathrm{draws})$\;
-    }
-  }
-}
-\ForEach{$a \in \mathcal{A}$ with $\Health(a) \in \{E, I_a, I_s\}$}{
-  Advance per-agent clock by one hour, transition state if the duration is reached\;
-}
-\ForEach{quarantined agent $a$}{Decrement quarantine counter by one hour\;}
-$\Newly \leftarrow \{a \in \mathcal{A} :$ entered $I_s$ this hour$\}$\;
-\ForEach{$a \in \Newly$}{
-  $\SelfQuar(a, \Theta)$\;
-  \If{$a$ is a resident}{$\SquadQuar(\mathrm{squadMates}(a), \Theta)$\;}
-}
-\caption{One hourly simulation step on the AGH campus.}
-\label{alg:hourly-step}
-\end{algorithm}
+Horizon 100 days (2{,}400 steps), $n_{\mathrm{seed}} = 5$ initial exposed, parameters in Table~\ref{tab:params}.
 
 \begin{table}[!htbp]
 \centering
@@ -830,8 +800,8 @@ Group & Symbol & Value & Description \\ \midrule
 \multirow{5}{*}{Population}
  & $N_r$ & 4{,}900 & Resident students \\
  & $N_c$ & 2{,}100 & Commuter students \\
- & $K$ & 100 & Number of cohorts \\
- & $s_c$ & 70 & Students per cohort (49 res $+$ 21 com) \\
+ & $K$ & 280 & Number of cohorts \\
+ & $s_c$ & 25 & Students per cohort \\
  & $L_{\mathrm{wk}}$ & 20 & Lecture hours per cohort per week \\ \midrule
 \multirow{4}{*}{Dorm layout}
  & $N_d$ & 20 & Number of dormitories \\
