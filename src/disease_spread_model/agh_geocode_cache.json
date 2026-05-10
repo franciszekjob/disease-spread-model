@@ -1,0 +1,412 @@
+{
+  "generated_utc": "2026-05-10T13:42:08.014731+00:00",
+  "attribution": "Geocoding © OpenStreetMap contributors (ODbL). https://www.openstreetmap.org/copyright",
+  "places": {
+    "DS_ALFA": {
+      "lat": 50.0657379,
+      "lon": 19.9157264,
+      "approximate": false,
+      "nominatim_query": "Reymonta 17, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Alfa, 17, Władysława Reymonta, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "DS_1_OLIMP": {
+      "lat": 50.0690107,
+      "lon": 19.9043104,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 9, Krakow, Poland",
+      "nominatim_display": "Olimp, 9, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_2_BABILON": {
+      "lat": 50.0693532,
+      "lon": 19.9049074,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 11, Krakow, Poland",
+      "nominatim_display": "Babilon, 11, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_3_AKROPOL": {
+      "lat": 50.0695433,
+      "lon": 19.9029198,
+      "approximate": false,
+      "nominatim_query": "Tokarskiego 1, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Akropol, 1, Juliana Tokarskiego, Miasteczko Studenckie AGH, Małe Błonia, Krowodrza, Kraków, województwo małopolskie, 30-065, Polska"
+    },
+    "DS_4_FILUTEK": {
+      "lat": 50.0693116,
+      "lon": 19.9057519,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 10, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Filutek, 10, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_5_STRUMYK": {
+      "lat": 50.0687743,
+      "lon": 19.905557,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 8, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Strumyk, 8, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_6_BRATEK": {
+      "lat": 50.0684591,
+      "lon": 19.9053296,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 6, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Bratek, 6, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_7_ZASCIANEK": {
+      "lat": 50.0679919,
+      "lon": 19.9051609,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 4, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Zaścianek, 4, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_8_STOKROTKA": {
+      "lat": 50.0674827,
+      "lon": 19.9050885,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 2, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Stokrotka, 2, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_9_OMEGA": {
+      "lat": 50.0691509,
+      "lon": 19.9068784,
+      "approximate": false,
+      "nominatim_query": "Budryka 9, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Omega, 9, Witolda Budryka, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_10_HAJDUCZEK": {
+      "lat": 50.0686881,
+      "lon": 19.9068228,
+      "approximate": false,
+      "nominatim_query": "Budryka 7, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Hajduczek, 7, Witolda Budryka, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_11_BONUS": {
+      "lat": 50.068288,
+      "lon": 19.9066791,
+      "approximate": false,
+      "nominatim_query": "Budryka 5, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Bonus, 5, Witolda Budryka, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_12_PROMYK": {
+      "lat": 50.0678877,
+      "lon": 19.9061982,
+      "approximate": false,
+      "nominatim_query": "Budryka 3, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Promyk, 3, Witolda Budryka, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_13_STRASZNY_DWOR": {
+      "lat": 50.0674244,
+      "lon": 19.9061509,
+      "approximate": false,
+      "nominatim_query": "Budryka 1, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Straszny Dwór, 1, Witolda Budryka, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_14_KAPITOL": {
+      "lat": 50.0677141,
+      "lon": 19.9071471,
+      "approximate": false,
+      "nominatim_query": "Budryka 2, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Kapitol, 2, Witolda Budryka, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "DS_15_MARATON": {
+      "lat": 50.0680109,
+      "lon": 19.9015759,
+      "approximate": false,
+      "nominatim_query": "Tokarskiego 10, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Maraton, 10, Juliana Tokarskiego, Miasteczko Studenckie AGH, Małe Błonia, Krowodrza, Kraków, województwo małopolskie, 30-065, Polska"
+    },
+    "DS_16_ITAKA": {
+      "lat": 50.0684427,
+      "lon": 19.9017345,
+      "approximate": false,
+      "nominatim_query": "Tokarskiego 8, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Itaka, 8, Juliana Tokarskiego, Miasteczko Studenckie AGH, Małe Błonia, Krowodrza, Kraków, województwo małopolskie, 30-065, Polska"
+    },
+    "DS_17_ARKADIA": {
+      "lat": 50.0689453,
+      "lon": 19.902038,
+      "approximate": false,
+      "nominatim_query": "Tokarskiego 6, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Arkadia, 6, Juliana Tokarskiego, Miasteczko Studenckie AGH, Małe Błonia, Krowodrza, Kraków, województwo małopolskie, 30-065, Polska"
+    },
+    "DS_18_ODYSEJA": {
+      "lat": 50.0695341,
+      "lon": 19.9019118,
+      "approximate": false,
+      "nominatim_query": "Tokarskiego 4, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Odyseja, 4, Juliana Tokarskiego, Miasteczko Studenckie AGH, Małe Błonia, Krowodrza, Kraków, województwo małopolskie, 30-065, Polska"
+    },
+    "DS_19_APOLLO": {
+      "lat": 50.069845,
+      "lon": 19.9021483,
+      "approximate": false,
+      "nominatim_query": "Tokarskiego 2, Krakow, Poland",
+      "nominatim_display": "Dom Studencki Apollo, 2, Juliana Tokarskiego, Miasteczko Studenckie AGH, Małe Błonia, Krowodrza, Kraków, województwo małopolskie, 30-065, Polska"
+    },
+    "ADMIN_STUDENT_CAMPUS_MIASTECZKO": {
+      "lat": 50.067827,
+      "lon": 19.9092213,
+      "approximate": false,
+      "nominatim_query": "Rostafinskiego 7a, Krakow, Poland",
+      "nominatim_display": "Studenckie Centrum Konstrukcyjne, 7A, Józefa Rostafińskiego, Miasteczko Studenckie AGH, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "PAV_D10": {
+      "lat": 50.0669353,
+      "lon": 19.9130481,
+      "approximate": false,
+      "nominatim_query": "Reymonta 19, Krakow, Poland",
+      "nominatim_display": "D-10, 19, Władysława Reymonta, Cichy Kącik, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "LIBRARY_MAIN_U1": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_A0": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_A1": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_A2": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_A3": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_A4": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_B1": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_B2": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_B3": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_B4": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_B5": {
+      "lat": 50.0670501,
+      "lon": 19.916969,
+      "approximate": false,
+      "nominatim_query": "Czarnowiejska 66, Krakow, Poland",
+      "nominatim_display": "B-5, 66, Czarnowiejska, Nowa Wieś, Krowodrza, Kraków, województwo małopolskie, 30-054, Polska"
+    },
+    "PAV_B6": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_B7": {
+      "lat": 50.0673182,
+      "lon": 19.9164975,
+      "approximate": false,
+      "nominatim_query": "Czarnowiejska 70, Krakow, Poland",
+      "nominatim_display": "B-7, 70, Czarnowiejska, Nowa Wieś, Krowodrza, Kraków, województwo małopolskie, 30-054, Polska"
+    },
+    "PAV_B8": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_B9": {
+      "lat": 50.067369,
+      "lon": 19.9161464,
+      "approximate": false,
+      "nominatim_query": "Czarnowiejska 74, Krakow, Poland",
+      "nominatim_display": "Instytut Telekomunikacji AGH, 74, Czarnowiejska, Nowa Wieś, Krowodrza, Kraków, województwo małopolskie, 30-054, Polska"
+    },
+    "PAV_C1": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_C2": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_C3": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_C4": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_C5": {
+      "lat": 50.0665885,
+      "lon": 19.9209312,
+      "approximate": true,
+      "nominatim_query": "Czarnowiejska 36, Krakow, Poland",
+      "nominatim_display": "C-5, 36, Czarnowiejska, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-054, Polska"
+    },
+    "PAV_C6": {
+      "lat": 50.0665885,
+      "lon": 19.9209312,
+      "approximate": true,
+      "nominatim_query": "Czarnowiejska 36, Krakow, Poland",
+      "nominatim_display": "C-5, 36, Czarnowiejska, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-054, Polska"
+    },
+    "PAV_D1": {
+      "lat": 50.0647433,
+      "lon": 19.9197126,
+      "approximate": false,
+      "nominatim_query": "Reymonta 9, Krakow, Poland",
+      "nominatim_display": "D-1, 9, Władysława Reymonta, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_D4": {
+      "lat": 50.064547,
+      "lon": 19.9232974,
+      "approximate": true,
+      "nominatim_query": "AGH, al. Adama Mickiewicza 30, 30-059 Krakow, Poland",
+      "nominatim_display": "Gmach Główny AGH, 30, Aleja Adama Mickiewicza, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_D5": {
+      "lat": 50.0670346,
+      "lon": 19.9152666,
+      "approximate": true,
+      "nominatim_query": "Czarnowiejska 78, Krakow, Poland",
+      "nominatim_display": "D-5, 78, Czarnowiejska, Nowa Wieś, Krowodrza, Kraków, województwo małopolskie, 30-054, Polska"
+    },
+    "PAV_D6": {
+      "lat": 50.0670346,
+      "lon": 19.9152666,
+      "approximate": true,
+      "nominatim_query": "Czarnowiejska 78, Krakow, Poland",
+      "nominatim_display": "D-5, 78, Czarnowiejska, Nowa Wieś, Krowodrza, Kraków, województwo małopolskie, 30-054, Polska"
+    },
+    "PAV_D7": {
+      "lat": 50.0668886,
+      "lon": 19.9123361,
+      "approximate": false,
+      "nominatim_query": "Reymonta 21b, Krakow, Poland",
+      "nominatim_display": "D-7, 21B, Władysława Reymonta, Cichy Kącik, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_D8": {
+      "lat": 50.0668887,
+      "lon": 19.9110101,
+      "approximate": false,
+      "nominatim_query": "Reymonta 23, Krakow, Poland",
+      "nominatim_display": "H-D8, 23, Władysława Reymonta, Cichy Kącik, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-059, Polska"
+    },
+    "PAV_D9": {
+      "lat": 50.0677078,
+      "lon": 19.9098478,
+      "approximate": true,
+      "nominatim_query": "Kawiory 40, Krakow, Poland",
+      "nominatim_display": "D-9, 40, Kawiory, Cichy Kącik, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-055, Polska"
+    },
+    "PAV_D11": {
+      "lat": 50.0672851,
+      "lon": 19.9123943,
+      "approximate": false,
+      "nominatim_query": "Kawiory 26a, Krakow, Poland",
+      "nominatim_display": "D-11, 26A, Kawiory, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-055, Polska"
+    },
+    "PAV_D12": {
+      "lat": 50.0677078,
+      "lon": 19.9098478,
+      "approximate": true,
+      "nominatim_query": "Kawiory 40, Krakow, Poland",
+      "nominatim_display": "D-9, 40, Kawiory, Cichy Kącik, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-055, Polska"
+    },
+    "PAV_D13": {
+      "lat": 50.0710442,
+      "lon": 19.9068826,
+      "approximate": false,
+      "nominatim_query": "Gramatyka 8A, Krakow, Poland",
+      "nominatim_display": "D-13, 8a, Gramatyka, Łobzów, Krowodrza, Kraków, województwo małopolskie, 30-071, Polska"
+    },
+    "PAV_D14": {
+      "lat": 50.0703143,
+      "lon": 19.9065773,
+      "approximate": false,
+      "nominatim_query": "Gramatyka 10, Krakow, Poland",
+      "nominatim_display": "Wydział Zarządzania AGH, 10, Gramatyka, Łobzów, Krowodrza, Kraków, województwo małopolskie, 30-071, Polska"
+    },
+    "PAV_D15": {
+      "lat": 50.0689563,
+      "lon": 19.9091866,
+      "approximate": false,
+      "nominatim_query": "Nawojki 11, Krakow, Poland",
+      "nominatim_display": "Cyfronet AGH, 11, Nawojki, Łobzów, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    },
+    "PAV_D16": {
+      "lat": 50.0676256,
+      "lon": 19.9110543,
+      "approximate": false,
+      "nominatim_query": "Kawiory 30, Krakow, Poland",
+      "nominatim_display": "D-16, 30, Kawiory, Cichy Kącik, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-055, Polska"
+    },
+    "PAV_D17": {
+      "lat": 50.0680542,
+      "lon": 19.9125449,
+      "approximate": false,
+      "nominatim_query": "Wydzial Informatyki AGH, Kawiory 21, Krakow, Poland",
+      "nominatim_display": "Wydział Informatyki AGH, 21, Kawiory, Czarna Wieś, Krowodrza, Kraków, województwo małopolskie, 30-055, Polska"
+    },
+    "PAV_D18": {
+      "lat": 50.068692,
+      "lon": 19.9090917,
+      "approximate": false,
+      "nominatim_query": "Nawojki 11a, Krakow, Poland",
+      "nominatim_display": "Cyfronet AGH, 11a, Nawojki, Łobzów, Krowodrza, Kraków, województwo małopolskie, 30-072, Polska"
+    }
+  }
+}
