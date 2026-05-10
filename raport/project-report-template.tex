@@ -1,0 +1,947 @@
+%%%%%% -*- Coding: utf-8-unix; Mode: latex
+
+%\documentclass[polish]{projectreport}
+\documentclass[english]{projectreport}
+
+\usepackage[utf8]{inputenc}
+\usepackage{url}
+\usepackage{subfigure}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{grffile}
+\usepackage{float}
+
+\usepackage[bookmarks=false]{hyperref}
+\hypersetup{colorlinks,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue}
+
+\usepackage{indentfirst}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[ruled,linesnumbered,lined]{algorithm2e}
+\usepackage[svgnames]{xcolor}
+\usepackage{inconsolata}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{shapes,arrows,positioning,shapes.geometric}
+
+\usepackage{csquotes}
+\DeclareQuoteStyle[quotes]{polish}
+  {\quotedblbase}
+  {\textquotedblright}
+  [0.05em]
+  {\quotesinglbase}
+  {\fixligatures\textquoteright}
+\DeclareQuoteAlias[quotes]{polish}{polish}
+
+\usepackage[
+style=numeric,
+sorting=nyt,
+isbn=false,
+doi=true,
+url=true,
+backref=false,
+backrefstyle=none,
+maxnames=10,
+giveninits=true,
+abbreviate=true,
+defernumbers=false,
+backend=biber]{biblatex}
+\addbibresource{bibliography.bib}
+
+\lstset{
+    %language=Python, %% PHP, C, Java, etc.
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{gray!5},
+    commentstyle=\it\color{Green},
+    keywordstyle=\color{Red},
+    stringstyle=\color{Blue},
+    numberstyle=\tiny\color{Black},    
+    % morekeywords={TestKeyword},
+    % mathescape=true,
+    escapeinside=`',
+    frame=single, %shadowbox, 
+    tabsize=2,
+    rulecolor=\color{black!30},
+    title=\lstname,
+    breaklines=true,
+    breakatwhitespace=true,
+    framextopmargin=2pt,
+    framexbottommargin=2pt,
+    extendedchars=false,
+    captionpos=b,
+    abovecaptionskip=5pt,
+    keepspaces=true,            
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\SetAlgorithmName{\LangAlgorithm}{\LangAlgorithmRef}{\LangListOfAlgorithms}
+
+\renewcommand{\lstlistingname}{\LangListing}
+\renewcommand\lstlistlistingname{\LangListOfListings}
+
+\newcolumntype{Y}{>{\small\centering\arraybackslash}X}
+%\newcolumntype{b}{>{\hsize=1.6\hsize}Y}
+%\newcolumntype{m}{>{\hsize=.6\hsize}Y}
+%\newcolumntype{s}{>{\hsize=.4\hsize}Y}
+
+\captionsetup[figure]{skip=5pt,position=bottom}
+\captionsetup[table]{skip=5pt,position=top}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\author{Franciszek Job$^1$ \and Piotr Karamon$^2$}
+
+\title{Simulation of disease spread in a population}
+
+\date{
+	{\small $^1$AGH University of Science and Technology \\ fjob@student.agh.edu.pl\\[1ex]%
+	$^2$AGH University of Science and Technology \\ \texttt{piotrkaramon@student.agh.edu.pl}\\[2ex]%
+        \the\year}
+      }
+      
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+\begin{abstract}
+
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\section{\SectionTitleIntroduction}
+\label{sec:introduction}
+
+This introduction outlines the context of epidemiological modeling, compares
+traditional compartmental methods with agent-based approaches, and
+reviews relevant literature.
+
+% the following content of the section should be removed from the final version of the report.
+
+% \emph{Introduction to the selected research area. Review of the related research works. Formulation of the research goals. Main contributions of the conducted research. A brief overview of the content of the remaining sections of the report.}
+
+\subsection{Context: the problem of diseases spread modelling}
+
+Modeling the spread of infectious diseases is one of the most critical challenges in modern public health and epidemiology. Accurate simulations allow researchers and policymakers to forecast the dynamics of an epidemic, estimate the potential burden on healthcare systems, and proactively plan mitigation strategies. The inherent difficulty in these simulations stems from the immense complexity of human interactions. A pathogen's transmission is not merely a biological process; it is deeply intertwined with social behaviors, demographic heterogeneity, mobility patterns, and spatial structures. Accurately capturing these variables is essential for evaluating the potential impact of an outbreak and the effectiveness of containment measures.
+
+\subsection{Comparing approaches: Compartmental models vs agent-based modeling}
+
+The simplest approach to epidemic modeling is to divide the population into groups (\emph{compartments}) based on disease status and track how people move between them. The SIR model, introduced by Kermack and McKendrick~\cite{kermack1927contribution}, uses three such groups, shown in Figure~\ref{fig:sir_diagram}:
+\begin{itemize}
+    \item Susceptible ($S$): individuals open to infection;
+    \item Infectious ($I$): those capable of transmitting the pathogen;
+    \item Removed ($R$): individuals who have been removed from the transmission process (either recovered with immunity or deceased).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=2.5cm, auto,
+    bucket/.style={cylinder, shape border rotate=90, draw, fill=blue!10, minimum height=2cm, minimum width=1.3cm, aspect=0.25, text centered, inner sep=0.2cm},
+    line/.style={draw, -latex, thick, shorten >=2pt, shorten <=2pt}]
+
+    \node [bucket] (S) {S};
+    \node [below=0.1cm of S] {Susceptible};
+
+    \node [bucket, right=of S] (I) {I};
+    \node [below=0.1cm of I] {Infectious};
+
+    \node [bucket, right=of I] (R) {R};
+    \node [below=0.1cm of R] {Removed};
+
+    \path [line] (S) -- node {$\beta$} (I);
+    \path [line] (I) -- node {$\gamma$} (R);
+\end{tikzpicture}
+\caption{Flow diagram of the SIR model using compartment "buckets".}
+\label{fig:sir_diagram}
+\end{figure}
+
+People move between compartments according to:
+
+\begin{equation}
+\begin{aligned}
+\frac{dS}{dt} &= -\frac{\beta S I}{N} \\
+\frac{dI}{dt} &= \frac{\beta S I}{N} - \gamma I \\
+\frac{dR}{dt} &= \gamma I
+\end{aligned}
+\end{equation}
+
+$N$ is the total population, $\beta$ controls how fast the disease spreads between people, and $\gamma$ is the rate at which infectious individuals recover or are removed. An epidemic takes off only when $R_0 = \frac{\beta}{\gamma} > 1$, meaning each infected person, on average, infects more than one other. Figure~\ref{fig:sir_evolution} shows a typical epidemic curve.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.8\textwidth,
+    height=6cm,
+    xlabel={Time},
+    ylabel={Population Proportion},
+    legend style={at={(0.97,0.5)},anchor=east},
+    grid=major,
+    ymin=0, ymax=1.1,
+    xmin=0, xmax=20,
+    domain=0:20
+]
+% Susceptible
+\addplot[color=red, thick, smooth] coordinates {
+(0, 0.99) (2, 0.90) (4, 0.70) (6, 0.40) (8, 0.20) (10, 0.10) (12, 0.05) (14, 0.02) (16, 0.01) (18, 0.00) (20, 0.00)
+};
+\addlegendentry{Susceptible (S)}
+
+% Infectious
+\addplot[color=green, thick, smooth] coordinates {
+(0, 0.01) (2, 0.08) (4, 0.20) (6, 0.35) (8, 0.35) (10, 0.25) (12, 0.15) (14, 0.08) (16, 0.04) (18, 0.02) (20, 0.01)
+};
+\addlegendentry{Infectious (I)}
+
+% Removed
+\addplot[color=blue, thick, smooth] coordinates {
+(0, 0.00) (2, 0.02) (4, 0.10) (6, 0.25) (8, 0.45) (10, 0.65) (12, 0.80) (14, 0.90) (16, 0.95) (18, 0.98) (20, 0.99)
+};
+\addlegendentry{Removed (R)}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Example evolution of S, I, and R populations over time.}
+\label{fig:sir_evolution}
+\end{figure}
+
+The main limitation of SIR-style models is their assumption that everyone mixes equally with everyone else. In contrast, Agent-Based Modeling (ABM) utilizes a microscopic, bottom-up approach where the aggregate $S, I, R$ states are replaced by individual agent states. In an ABM, every individual in the population is represented as an autonomous "agent" with distinct attributes (e.g., age, health status) and behavioral rules. This paradigm allows for the integration of population heterogeneity, stochasticity, and complex, multilayered contact networks (such as households, schools, and workplaces). Although more computationally demanding, ABMs excel at evaluating targeted, Non-Pharmaceutical Interventions (NPIs) like contact tracing or localized lockdowns. A prime example of this capability is the Covasim framework~\cite{kerr2021covasim}, which effectively demonstrates how agent-based, network-driven simulations can accurately reflect real-world COVID-19 dynamics and the impact of specific behavioral shifts. An illustrative example of an agent-based grid environment is shown in Figure~\ref{fig:abm_grid}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    scale=0.8,
+    agent/.style={circle, draw=black!60, thick, minimum size=5mm, inner sep=0pt, text width=0mm},
+    S/.style={fill=red!60},
+    I/.style={fill=green!60},
+    R/.style={fill=blue!60},
+    link/.style={-, thin, gray!40}
+]
+    % Draw grid links (horizontal)
+    \foreach \y in {0,...,4} {
+        \draw[link] (0,\y) -- (4,\y);
+    }
+    % Draw grid links (vertical)
+    \foreach \x in {0,...,4} {
+        \draw[link] (\x,0) -- (\x,4);
+    }
+
+    % Place Agents (Default S)
+    \foreach \x in {0,...,4} {
+        \foreach \y in {0,...,4} {
+            \node[agent, S] at (\x,\y) {};
+        }
+    }
+
+    % Infect a cluster (I)
+    \foreach \pos in {(2,2), (2,3), (3,2), (3,3), (1,2)} {
+        \node[agent, I] at \pos {};
+    }
+
+    % Removed agents (R)
+    \foreach \pos in {(0,0), (0,1), (1,0), (4,4), (4,0)} {
+        \node[agent, R] at \pos {};
+    }
+
+    % Legend
+    \matrix [draw, below=0.5cm of current bounding box, column sep=0.5cm] {
+        \node[agent, S, label=right:Susceptible] {}; &
+        \node[agent, I, label=right:Infectious] {}; &
+        \node[agent, R, label=right:Removed] {}; \\
+    };
+\end{tikzpicture}
+\caption{Visualization of an Agent-Based Model (ABM) on a simplified grid. Each node represents an autonomous agent ($S, I, R$) interacting with local neighbors.}
+\label{fig:abm_grid}
+\end{figure}
+
+\subsection{Goal of the project}
+
+The primary objective of this project is to design and implement an agent-based simulation of disease spread across the AGH University of Science and Technology campus. The simulation will be developed in Python using the Mesa framework. The model will capture everyday student interactions, such as attending classes, living in dormitories, and participating in social events like “czwartek studencki,” to observe how individual behaviors lead to the emergence of an epidemic curve. Additionally, the project will evaluate the impact of different intervention measures, including various quarantine strategies and social distancing, drawing inspiration from frameworks like Covasim.
+
+
+% \begin{itemize}
+%     \item Context: explain problem of diseases spread modelling
+%     \item Compare approaches (differential equations vs agent-based modeling)
+%     \item Goal of project
+% \end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Related research}
+\label{sec:related-research}
+
+\textbf{Agent-based modeling in recent epidemiology: The Covasim approach}
+
+A highly relevant example of advanced epidemiological microsimulation is Covasim (COVID-19 Agent-based Simulator)~\cite{kerr2021covasim}, an open-source model developed to project epidemic trends and explore various intervention scenarios. Covasim utilizes realistic transmission networks that are divided into distinct social layers, specifically households, schools, workplaces, and general communities. The model evaluates disease progression by tracking individuals through discrete health states (susceptible, exposed, infectious with varying severities, recovered, and dead) while also accounting for age-specific disease outcomes and intrahost viral dynamics. Crucially for the context of this project, Covasim provides a comprehensive framework for modeling non-pharmaceutical interventions (NPIs). The simulator implements physical distancing and lockdowns either by reducing the transmission probability between individuals or by entirely removing contact edges within specific layers, such as complete school or workplace closures. Additionally, it supports complex testing and quarantine interventions, modifying the behavior and mobility of isolated agents to successfully demonstrate how targeted restrictions can alter the epidemic trajectory.
+
+\noindent\textit{Modeling approach:}
+\begin{itemize}
+    \item Model type: Stochastic ABM; $\sim$200k agents.
+    \item Disease states: Susceptible $\to$ Exposed $\to$ Presymptomatic $\to$ \{Asymptomatic \textbar{} Mild \textbar{} Severe $\to$ Critical\} $\to$ \{Recovered \textbar{} Dead\}; age-stratified severity.
+    \item Contacts: Four layers (household, school, workplace, community); each with a distinct per-contact transmission probability $\beta$.
+    \item Transmission: $\beta$ scaled per contact by the agent's individual viral load (negative-binomial, peaking near symptom onset).
+\end{itemize}
+
+\noindent\textit{Main features and contributions:}
+\begin{itemize}
+    \item Uses layered social networks (households, schools, workplaces, communities) to capture realistic, heterogeneous contact patterns.
+    \item Tracks each individual through discrete health states, with age-specific severity outcomes and intrahost viral dynamics.
+    \item Lockdowns work by either reducing per-contact transmission probability or removing entire contact layers (e.g., closing schools or workplaces).
+    \item Testing and quarantine change agent mobility and behavior, showing concretely how targeted restrictions bend the epidemic curve.
+\end{itemize}
+
+\textbf{EpiSimS: Large-scale individual-based epidemic simulation}
+
+EpiSimS~\cite{eubank2004episims}, developed at Los Alamos National Laboratory on top of the TRANSIMS transportation model, builds a synthetic population of 1.6 million Portland, Oregon residents with realistic daily schedules drawn from U.S.\ Census data. It tracks each person's movements and contacts to study how pathogens propagate through the resulting social network and to compare intervention strategies.
+
+\noindent\textit{Modeling approach:}
+\begin{itemize}
+    \item Model type: Individual-based; 1.6M synthetic agents (Portland, OR) built from U.S.\ Census data and travel surveys via the TRANSIMS engine.
+    \item Contacts: Derived from simulated daily movement through 180k geo-located sites; two people are in contact if they co-locate for $\geq$1 hour. 
+    \item Disease states (smallpox): Susceptible $\to$ Incubating $\to$ Prodromal/infectious $\to$ Rash/infectious $\to$ \{Recovered \textbar{} Dead\}; $R_0$ is emergent, not prescribed.
+\end{itemize}
+
+\noindent\textit{Main findings:}
+\begin{itemize}
+    \item The Portland contact network has a relatively flat degree distribution; there are no major super-spreaders to target, so the disease reaches most of the population regardless.
+    \item In smallpox outbreak simulations, the biggest driver of casualties was how fast authorities acted, not which intervention strategy they chose.
+    \item Mass and targeted vaccination produced similar outcomes, challenging the assumption that focusing on high-risk individuals is always superior.
+    \item Individual-based models can reveal these dynamics; aggregate compartmental models cannot.
+\end{itemize}
+
+\textbf{Epidemic modeling with generative agents}
+
+Williams et al.~\cite{williams2023generative} replace hand-crafted behavioral rules with a large language model (GPT-3.5-turbo): each agent receives its personal health status and current case counts, then independently decides whether to go outside. As shown in Figure~\ref{fig:gabm_architecture}, the LLM reasoning module feeds decisions into a disease-spread simulation, with the resulting epidemic data fed back to agents each step.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{images/agentgpt-fig-000.png}
+\caption{Architecture of the generative agent-based model (GABM): an LLM reasoning module (GPT-3.5-turbo) feeds agent decisions into an ABM disease-spread simulation, with epidemic data fed back each step (source:~\cite{williams2023generative}).}
+\label{fig:gabm_architecture}
+\end{figure}
+
+\noindent\textit{Modeling approach:}
+\begin{itemize}
+    \item Model type: Hybrid GABM -- SIR-like ABM coupled with an LLM (GPT-3.5-turbo) behavioral layer; 1,000 agents.
+    \item Disease states: Susceptible $\to$ Infectious (6 days, with day-by-day symptom progression) $\to$ Recovered.
+    \item LLM integration: Each timestep, every agent queries the LLM with their symptoms and/or current case counts; the LLM returns a binary stay-home/go-out decision. Mobile agents then mix randomly and transmit disease ($R_0 \approx 2$--$3$).
+\end{itemize}
+
+\noindent\textit{Main findings:}
+\begin{itemize}
+    \item Agents receiving health and societal feedback spontaneously self-quarantine when sick and self-isolate when case counts rise, without any explicit behavioral rules.
+    \item This emergent behavior produces multiple epidemic waves followed by an endemic period that closely mirrors real-world COVID-19 dynamics.
+    \item Generative agents collectively flatten the epidemic curve and reduce total infections compared to a no-feedback baseline.
+    \item LLM-driven agents can naturally reproduce the feedback loop between human behavior and disease spread, something traditional epidemic models cannot do.
+\end{itemize}
+
+% An example of citing literature~\cite{chmaj2015DistributedProcessingApplications}. Another example of citing several references~\cite{wilson2009prediction-interday, allen1999using-genetic, zitzler1999evolutionary-algorithms, pictet1995genetic-algorithms, wilhelmstotter2021jenetics}.
+
+\textbf{Imperial College Report 9: Modelling the impact of NPIs on COVID-19}
+
+Published on 16 March 2020, Report~9 by Ferguson et al.~\cite{ferguson2020report9} directly shaped pandemic policy in the UK and US. It applies an individual-based model with $R_0 = 2.4$ across four contact layers (households, schools, workplaces, community). Without any intervention, the model projects roughly 510,000 deaths in GB and 2.2 million in the US, with 81\% of both populations infected and ICU demand exceeding surge capacity by over 30 times.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{images/ferguson2020-unmitigated.png}
+\caption{Projected daily deaths per 100{,}000 population under an unmitigated epidemic scenario for Great Britain (total~$\approx$510,000) and the United States (total~$\approx$2,200,000), as modelled by Ferguson et al. (source:~\cite{ferguson2020report9}).}
+\label{fig:ferguson2020-unmitigated}
+\end{figure}
+
+\noindent\textit{Modeling approach:}
+\begin{itemize}
+    \item Model type: Stochastic individual-based microsimulation (CovidSim); $\sim$70M agents (GB), $\sim$330M (US).
+    \item Disease states: Susceptible $\to$ Exposed $\to$ Presymptomatic $\to$ \{Asymptomatic \textbar{} Symptomatic\} $\to$ \{Mild $\to$ Hospitalized $\to$ ICU\} $\to$ \{Recovered \textbar{} Dead\}; individual infectiousness drawn from a Gamma distribution.
+    \item Contacts: Four layers (household, school, workplace, community); community contacts are spatially explicit -- transmission probability decays with distance (kernel-based).
+    \item Interventions: Implemented as per-layer contact-rate multipliers (e.g.\ case isolation cuts non-household contacts by 75\%).
+\end{itemize}
+
+\noindent\textit{Main findings:}
+\begin{itemize}
+    \item Even the best mitigation package (isolating cases, quarantining households, shielding the elderly) cuts peak ICU demand by two-thirds and halves deaths, yet hospitals would still face roughly an 8-fold overload.
+    \item Suppression ($R < 1$) requires several NPIs running simultaneously, sustained for most of a two-year period.
+    \item Lifting restrictions too early risks a second wave as large as the first.
+    \item Cycling NPIs on and off based on ICU occupancy thresholds can hold down transmission while giving the population temporary relief from restrictions.
+\end{itemize}
+
+% \textbf{Global epidemic forecasting via the airline transportation network}
+
+% Colizza et al.~\cite{colizza2006airline} embed an SIR model into the worldwide air transportation network (WAN) to study how diseases spread globally. They use a filtered WAN of the 3,100 largest airports and 17,182 routes, covering 99\% of worldwide passenger traffic, and introduce entropy-based measures to quantify how predictable the resulting epidemic spread is.
+
+% \begin{figure}[ht]
+% \centering
+% \includegraphics[width=0.92\textwidth]{images/colizza2006-airline-spread.png}
+% \caption{Spatiotemporal evolution of a simulated epidemic across the United States at selected time steps ($t = 24, 48, 56, 66, 160$ days), colour-coded by local infection prevalence, alongside three realisations of the underlying airport contact network illustrating stochastic variability in spread pathways (source:~\cite{colizza2006airline}).}
+% \label{fig:colizza2006-airline-spread}
+% \end{figure}
+
+% \noindent\textit{Modeling approach:}
+% \begin{itemize}
+%     \item Model type: Stochastic metapopulation SIR; each of 3,100 airport-cities is a well-mixed SIR subpopulation linked by airline traffic (IATA 2002, power-law degree distribution).
+%     \item Mobility: Individuals travel between cities stochastically; travel probability $p_{jl} = w_{jl}\,\Delta t / N_j$ (proportional to seat capacity). Stochasticity from both multinomial travel draws and variable aircraft occupancy.
+%     \item Predictability metrics: Shannon entropy $H(t)$ tracks how homogeneously the epidemic has spread globally; Hellinger-affinity overlap $\Theta(t)$ measures run-to-run consistency across stochastic realizations.
+% \end{itemize}
+
+% \noindent\textit{Main findings:}
+% \begin{itemize}
+%     \item How predictable a global epidemic is depends on the structure of the air network. In uniform synthetic networks, runs are highly consistent ($>80\%$ overlap); the real airline network is far less predictable because the disease can travel via many different long-range paths.
+%     \item Outbreaks starting at major hub airports are harder to predict (only 50--60\% run-to-run overlap); those starting at small airports are more predictable, since fewer routes are available.
+%     \item Quantitative predictability measures can guide where to focus surveillance and containment efforts.
+% \end{itemize}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\SectionTitleProblemSolution}
+\label{sec:solution}
+
+\subsection{Research problem}
+\label{sec:problem}
+
+The objective of this work is to reproduce, in simulation, how a respiratory pathogen with influenza-like timing would propagate through the student population of AGH University of Science and Technology, and to quantify how different interventions reshape that propagation. The setting is one where compartmental models are particularly ill-suited. The population on campus is small enough that stochastic effects matter (a few thousand residents and roughly half as many commuters again). Dorm life concentrates very close contact in tight, long-lived sub-populations of four students per room. A culturally distinct weekly event, \emph{czwartek studencki} (the Polish term for ``student Thursday''), creates a recurring surge of high-density mixing in the Miasteczko Studenckie area. None of these features can be reproduced by a well-mixed differential equation, since they rely on persistent identity (who lives with whom) and on a heterogeneous schedule (when each student is exposed to each contact layer). The pathogen of interest is parametrised as flu-like, with a latent period of one to two days and an infectious period of four to six days, partly asymptomatic. The campus geography is taken from the actual AGH layout. The goal is a model that is faithful enough at the level of who-meets-whom for intervention experiments to be meaningful.
+
+\subsection{Model overview}
+\label{sec:overview}
+
+The proposed solution is a discrete-time, stochastic, location-driven agent-based simulation implemented in Python on top of the Mesa framework~\cite{kazil2020mesa}. Each student is represented as an autonomous agent carrying a health state and a small number of structural attributes (kind, cohort, dormitory address). Simulation time advances in steps of one hour. At each step three things happen in order. First, every agent is placed into exactly one \emph{mixing bucket}, derived from the current weekday and hour together with the agent's structural attributes; the bucket represents the set of other agents this agent is in close contact with during the current hour. Second, transmission is computed independently inside each bucket using a frequency-dependent chain-binomial rule, with infectious agents drawn from both the symptomatic and the asymptomatic compartment. Third, the disease clock of every infected agent is advanced and the resulting state transitions are applied, including a reactive layer that places newly symptomatic agents (and, when enabled, their roommates) into quarantine.
+
+The remainder of this section describes the model in five parts: the campus and the population that lives on it (Section~\ref{sec:campus-population}), the schedule that determines who shares a bucket with whom (Section~\ref{sec:schedule-buckets}), the disease progression rules (Section~\ref{sec:disease-progression}), the transmission law (Section~\ref{sec:transmission}), and the available interventions (Section~\ref{sec:interventions}). The full simulation loop is summarised in Algorithm~\ref{alg:hourly-step}, and the values of all parameters are listed in Table~\ref{tab:params}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Campus and population}
+\label{sec:campus-population}
+
+The physical campus is loaded from a JSON file listing 59 geolocated places, each tagged with a type. The simulation uses 20 dormitories of the Miasteczko Studenckie, 36 academic buildings (lecture pavilions, the U-1 library, smaller research pavilions) and one explicit recreational node, treated as the social epicentre of the Miasteczko area. Figure~\ref{fig:campus-map} shows the resulting geometry. The recreational node sits among the dormitories, while academic pavilions form a contiguous block to the east of the dorm cluster.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/agh_campus.pdf}
+\caption{AGH simulation sites projected to local east/north metres. Each marker shows one geolocated place loaded from \texttt{places.json}: 20 dormitories of the Miasteczko Studenckie, 36 academic buildings, and one recreational node treated as the Miasteczko core.}
+\label{fig:campus-map}
+\end{figure}
+
+The population consists of two kinds of students. Residents (4{,}900 students) live on campus in dormitory rooms and constitute the structural backbone of the contact graph; their day-to-day life is dominated by close-contact mixing in their dormitory. Commuters (2{,}100 students) live off campus and only enter the campus contact graph during lectures and the Miasteczko social periods.
+
+Residents are nested into a strict three-level structure, illustrated in Figure~\ref{fig:nested-structure}. The atomic unit is the \emph{squad}, a group of four students sharing one room. Squads are stacked into floors of seven squads each (28 residents per floor), and floors are stacked into dormitories of ten floors (up to 280 residents per dormitory). The 4{,}900 residents are distributed across the 20 dormitories as evenly as the divisibility constraints allow, with every squad guaranteed to be exactly four students. This nesting reappears in the transmission model: a squad is the tightest mixing bucket, an entire floor is a looser bucket, and dormitories never mix as a single unit.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw[fill=blue!8, rounded corners=2pt] (0, 0.1) rectangle (2.6, 3.95);
+\foreach \i in {0,...,9} {
+  \draw[fill=blue!18, draw=black!50] (0.15, 0.25 + 0.36*\i) rectangle (2.45, 0.55 + 0.36*\i);
+}
+\node[anchor=north, align=center] at (1.3, 0.0) {Dormitory\\(10 floors, $\approx 280$ residents)};
+
+\draw[fill=blue!25, rounded corners=2pt] (4.0, 1.6) rectangle (7.6, 2.5);
+\foreach \i in {0,...,6} {
+  \draw[fill=blue!45, draw=black!50] (4.15 + 0.5*\i, 1.75) rectangle (4.55 + 0.5*\i, 2.35);
+}
+\node[anchor=north, align=center] at (5.8, 1.55) {Floor\\(7 squads $=$ 28 residents)};
+
+\draw[fill=blue!55, rounded corners=2pt] (9.1, 1.7) rectangle (11.0, 2.6);
+\foreach \i in {0,...,3} {
+  \filldraw[fill=white, draw=black!70] (9.35 + 0.45*\i, 2.15) circle (0.13);
+}
+\node[anchor=north, align=center] at (10.05, 1.65) {Squad\\(4 students)};
+
+\draw[->, >=latex, thick, dashed, draw=gray!70] (2.7, 2.05) -- (3.95, 2.05);
+\draw[->, >=latex, thick, dashed, draw=gray!70] (7.65, 2.15) -- (9.05, 2.15);
+\end{tikzpicture}
+\caption{Nested resident structure. Each of the 20 dormitories contains ten floors, every floor contains seven squads, and every squad is four students sharing one room. The same nesting determines the two densest dorm-related mixing buckets in Section~\ref{sec:schedule-buckets}.}
+\label{fig:nested-structure}
+\end{figure}
+
+Orthogonally to the dormitory structure, every student (resident or commuter) is assigned to one of 100 \emph{cohorts} of 70 students each. A cohort represents a study group that follows a shared weekly lecture schedule. Each cohort contains 49 residents and 21 commuters, in the same 7:3 ratio as the overall population. Cohorts cut across dormitories and across floors: two roommates may or may not belong to the same cohort. This is what couples the dormitory contact graph to the lecture contact graph, and it is the mechanism by which a chain of infection escapes from a single floor.
+
+Resident agents therefore carry four identifiers (dormitory, floor, squad on floor, cohort), which together pin them to a specific room and a specific lecture timetable. Commuter agents carry only a cohort identifier; their off-campus address is irrelevant because they only enter the contact graph when present on campus.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Daily schedule and mixing buckets}
+\label{sec:schedule-buckets}
+
+For every (agent, hour) pair the schedule resolves a unique mixing bucket. Buckets are the unit at which transmission is computed: two agents have a non-zero chance of infecting one another at hour $t$ if and only if they are assigned to the same bucket at that hour. Five active bucket kinds and one inactive kind are defined:
+
+\begin{itemize}
+    \item \texttt{squad}: the four residents sharing one room.
+    \item \texttt{floor}: all 28 residents of a single floor, mixing during daytime hours when not in lecture.
+    \item \texttt{lecture}: the 70 students of one cohort attending a scheduled hour in a specific academic building.
+    \item \texttt{miasteczko\_normal}: students who choose to spend a weekday evening in the Miasteczko Studenckie social area.
+    \item \texttt{miasteczko\_thursday}: the same area during the \emph{czwartek studencki} surge.
+    \item \texttt{off}: the inactive bucket, used for commuters when they are off campus and for any agent currently quarantined out of campus.
+\end{itemize}
+
+The typical occupancy of each active bucket kind is sketched in Figure~\ref{fig:bucket-panels}.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[font=\small,
+  pcap/.style={align=center, text width=2.7cm, anchor=north}]
+\draw[fill=gray!5, rounded corners=3pt] (0, -1.0) rectangle (2.4, 1.0);
+\foreach \xy in {(0.95, 0.15), (1.25, 0.4), (1.4, -0.05), (1.05, -0.25)} {
+  \filldraw[fill=blue!55, draw=black!60] \xy circle (0.10);
+}
+\node[pcap] at (1.2, -1.05) {\texttt{squad}\\$n = 4$};
+
+\draw[fill=gray!5, rounded corners=3pt] (3.2, -1.0) rectangle (5.6, 1.0);
+\foreach \r in {0,...,3} {
+  \foreach \c in {0,...,6} {
+    \pgfmathsetmacro{\xc}{3.45 + 0.31*\c}
+    \pgfmathsetmacro{\yc}{-0.4 + 0.28*\r}
+    \filldraw[fill=blue!40, draw=black!50] (\xc, \yc) circle (0.055);
+  }
+}
+\node[pcap] at (4.4, -1.05) {\texttt{floor}\\$n = 28$};
+
+\draw[fill=gray!5, rounded corners=3pt] (6.4, -1.0) rectangle (8.8, 1.0);
+\foreach \r in {0,...,6} {
+  \foreach \c in {0,...,9} {
+    \pgfmathsetmacro{\xc}{6.58 + 0.22*\c}
+    \pgfmathsetmacro{\yc}{-0.55 + 0.18*\r}
+    \filldraw[fill=orange!60, draw=black!40] (\xc, \yc) circle (0.04);
+  }
+}
+\node[pcap] at (7.6, -1.05) {\texttt{lecture}\\$n = 70$ (one cohort)};
+
+\draw[fill=gray!5, rounded corners=3pt] (9.6, -1.0) rectangle (12.0, 1.0);
+\foreach \xy in {(9.95,0.35),(10.2,0.55),(10.1,-0.15),(10.4,0.05),(10.6,0.4),(10.7,-0.35),(11.0,-0.05),(11.15,0.5),(11.3,0.2),(11.35,-0.4),(10.0,-0.45),(10.9,0.55),(10.35,-0.55),(11.2,-0.5)} {
+  \filldraw[fill=teal!55, draw=black!40] \xy circle (0.07);
+}
+\node[pcap] at (10.8, -1.05) {\texttt{miasteczko\_normal}\\variable size};
+
+\draw[fill=gray!5, rounded corners=3pt] (12.8, -1.0) rectangle (15.2, 1.0);
+\foreach \r in {0,...,5} {
+  \foreach \c in {0,...,9} {
+    \pgfmathsetmacro{\xc}{12.98 + 0.22*\c}
+    \pgfmathsetmacro{\yc}{-0.65 + 0.22*\r}
+    \filldraw[fill=red!55, draw=black!40] (\xc, \yc) circle (0.045);
+  }
+}
+\node[pcap] at (14.0, -1.05) {\texttt{miasteczko\_thursday}\\surge};
+\end{tikzpicture}}
+\caption{Schematic of the five active mixing-bucket kinds. Each panel sketches the typical occupancy of one bucket. Bucket size sets the denominator $n-1$ in Equation~\eqref{eq:reed-frost}, and bucket kind selects the multiplier $m_k$ in Equation~\eqref{eq:beta-eff}.}
+\label{fig:bucket-panels}
+\end{figure}
+
+The weekly schedule that maps each hour to a bucket kind is summarised in Figure~\ref{fig:weekly-schedule}. Its main features are the following.
+
+\begin{itemize}
+    \item \emph{Lecture hours.} Six fixed slots per weekday (08:00, 09:00, 10:00, 11:00, 14:00, 15:00) are reserved for lectures. Each cohort is assigned 20 lecture hours per week drawn uniformly at random from this pool of 30 slots, together with a random academic building per slot. When a cohort has a lecture at $(d, h)$, all 70 of its students join the corresponding \texttt{lecture} bucket in that building.
+    \item \emph{Weekday daytime without lecture.} Residents not currently in a lecture default to their \texttt{floor} bucket. Commuters default to \texttt{off}.
+    \item \emph{Weekday evenings.} On Monday to Friday between 18:00 and 22:00, each resident independently joins \texttt{miasteczko\_normal} with probability $p_{r,\mathrm{eve}} = 0.15$, otherwise falls back to \texttt{floor}. Each commuter joins with probability $p_{c,\mathrm{eve}} = 0.05$, otherwise stays \texttt{off}.
+    \item \emph{Thursday surge.} On Thursday 20:00--23:59 and the carry-over hours Friday 00:00--01:59, the same draw is performed against substantially higher fractions: $p_{r,\mathrm{thu}} = 0.60$ for residents and $p_{c,\mathrm{thu}} = 0.25$ for commuters joining \texttt{miasteczko\_thursday}. The surge overrides the night-sleep assignment that would otherwise apply.
+    \item \emph{Night.} Outside the Thursday surge, hours 22:00--07:59 send all residents to their \texttt{squad} bucket and all commuters to \texttt{off}.
+    \item \emph{Weekend.} Commuters spend Saturday and Sunday entirely in \texttt{off}. Residents stay in their \texttt{squad} bucket at night and their \texttt{floor} bucket during the day, with no lectures and no Miasteczko draw.
+\end{itemize}
+
+The Thursday fraction has an empirical anchor in AGH culture: \emph{czwartek studencki} routinely draws a large share of campus residents into a dense outdoor mixing event. In the model the event is implemented as a high attendance probability into a single \texttt{miasteczko\_thursday} bucket, with a different per-contact transmission multiplier than the ordinary evening (Section~\ref{sec:transmission}). By construction the buckets at any given hour partition the population: every agent belongs to exactly one bucket.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+\def\hr{0.18}
+\foreach \d [count=\i from 0] in {Mon, Tue, Wed, Thu, Fri, Sat, Sun} {
+  \pgfmathsetmacro{\xc}{\i * 24 * \hr + 12*\hr}
+  \node at (\xc, 1.65) {\d};
+}
+\node[anchor=east] at (-0.05, 1.15) {Resident};
+\node[anchor=east] at (-0.05, 0.50) {Commuter};
+
+\foreach \d in {0,1,2} {
+  \pgfmathsetmacro{\xa}{\d * 24 * \hr}
+  \fill[blue!55] (\xa + 0*\hr, 0.85) rectangle (\xa + 8*\hr, 1.45);
+  \fill[orange!65] (\xa + 8*\hr, 0.85) rectangle (\xa + 12*\hr, 1.45);
+  \fill[blue!20] (\xa + 12*\hr, 0.85) rectangle (\xa + 14*\hr, 1.45);
+  \fill[orange!65] (\xa + 14*\hr, 0.85) rectangle (\xa + 16*\hr, 1.45);
+  \fill[blue!20] (\xa + 16*\hr, 0.85) rectangle (\xa + 18*\hr, 1.45);
+  \fill[teal!55] (\xa + 18*\hr, 0.85) rectangle (\xa + 22*\hr, 1.45);
+  \fill[blue!55] (\xa + 22*\hr, 0.85) rectangle (\xa + 24*\hr, 1.45);
+}
+\pgfmathsetmacro{\xa}{3 * 24 * \hr}
+\fill[blue!55] (\xa + 0*\hr, 0.85) rectangle (\xa + 8*\hr, 1.45);
+\fill[orange!65] (\xa + 8*\hr, 0.85) rectangle (\xa + 12*\hr, 1.45);
+\fill[blue!20] (\xa + 12*\hr, 0.85) rectangle (\xa + 14*\hr, 1.45);
+\fill[orange!65] (\xa + 14*\hr, 0.85) rectangle (\xa + 16*\hr, 1.45);
+\fill[blue!20] (\xa + 16*\hr, 0.85) rectangle (\xa + 18*\hr, 1.45);
+\fill[teal!55] (\xa + 18*\hr, 0.85) rectangle (\xa + 20*\hr, 1.45);
+\fill[red!60] (\xa + 20*\hr, 0.85) rectangle (\xa + 24*\hr, 1.45);
+\pgfmathsetmacro{\xa}{4 * 24 * \hr}
+\fill[red!60] (\xa + 0*\hr, 0.85) rectangle (\xa + 2*\hr, 1.45);
+\fill[blue!55] (\xa + 2*\hr, 0.85) rectangle (\xa + 8*\hr, 1.45);
+\fill[orange!65] (\xa + 8*\hr, 0.85) rectangle (\xa + 12*\hr, 1.45);
+\fill[blue!20] (\xa + 12*\hr, 0.85) rectangle (\xa + 14*\hr, 1.45);
+\fill[orange!65] (\xa + 14*\hr, 0.85) rectangle (\xa + 16*\hr, 1.45);
+\fill[blue!20] (\xa + 16*\hr, 0.85) rectangle (\xa + 18*\hr, 1.45);
+\fill[teal!55] (\xa + 18*\hr, 0.85) rectangle (\xa + 22*\hr, 1.45);
+\fill[blue!55] (\xa + 22*\hr, 0.85) rectangle (\xa + 24*\hr, 1.45);
+\foreach \d in {5,6} {
+  \pgfmathsetmacro{\xa}{\d * 24 * \hr}
+  \fill[blue!55] (\xa + 0*\hr, 0.85) rectangle (\xa + 8*\hr, 1.45);
+  \fill[blue!20] (\xa + 8*\hr, 0.85) rectangle (\xa + 22*\hr, 1.45);
+  \fill[blue!55] (\xa + 22*\hr, 0.85) rectangle (\xa + 24*\hr, 1.45);
+}
+
+\foreach \d in {0,1,2} {
+  \pgfmathsetmacro{\xa}{\d * 24 * \hr}
+  \fill[gray!15] (\xa + 0*\hr, 0.20) rectangle (\xa + 8*\hr, 0.80);
+  \fill[orange!65] (\xa + 8*\hr, 0.20) rectangle (\xa + 12*\hr, 0.80);
+  \fill[gray!15] (\xa + 12*\hr, 0.20) rectangle (\xa + 14*\hr, 0.80);
+  \fill[orange!65] (\xa + 14*\hr, 0.20) rectangle (\xa + 16*\hr, 0.80);
+  \fill[gray!15] (\xa + 16*\hr, 0.20) rectangle (\xa + 18*\hr, 0.80);
+  \fill[teal!55] (\xa + 18*\hr, 0.20) rectangle (\xa + 22*\hr, 0.80);
+  \fill[gray!15] (\xa + 22*\hr, 0.20) rectangle (\xa + 24*\hr, 0.80);
+}
+\pgfmathsetmacro{\xa}{3 * 24 * \hr}
+\fill[gray!15] (\xa + 0*\hr, 0.20) rectangle (\xa + 8*\hr, 0.80);
+\fill[orange!65] (\xa + 8*\hr, 0.20) rectangle (\xa + 12*\hr, 0.80);
+\fill[gray!15] (\xa + 12*\hr, 0.20) rectangle (\xa + 14*\hr, 0.80);
+\fill[orange!65] (\xa + 14*\hr, 0.20) rectangle (\xa + 16*\hr, 0.80);
+\fill[gray!15] (\xa + 16*\hr, 0.20) rectangle (\xa + 18*\hr, 0.80);
+\fill[teal!55] (\xa + 18*\hr, 0.20) rectangle (\xa + 20*\hr, 0.80);
+\fill[red!60] (\xa + 20*\hr, 0.20) rectangle (\xa + 24*\hr, 0.80);
+\pgfmathsetmacro{\xa}{4 * 24 * \hr}
+\fill[red!60] (\xa + 0*\hr, 0.20) rectangle (\xa + 2*\hr, 0.80);
+\fill[gray!15] (\xa + 2*\hr, 0.20) rectangle (\xa + 8*\hr, 0.80);
+\fill[orange!65] (\xa + 8*\hr, 0.20) rectangle (\xa + 12*\hr, 0.80);
+\fill[gray!15] (\xa + 12*\hr, 0.20) rectangle (\xa + 14*\hr, 0.80);
+\fill[orange!65] (\xa + 14*\hr, 0.20) rectangle (\xa + 16*\hr, 0.80);
+\fill[gray!15] (\xa + 16*\hr, 0.20) rectangle (\xa + 18*\hr, 0.80);
+\fill[teal!55] (\xa + 18*\hr, 0.20) rectangle (\xa + 22*\hr, 0.80);
+\fill[gray!15] (\xa + 22*\hr, 0.20) rectangle (\xa + 24*\hr, 0.80);
+\foreach \d in {5,6} {
+  \pgfmathsetmacro{\xa}{\d * 24 * \hr}
+  \fill[gray!15] (\xa + 0*\hr, 0.20) rectangle (\xa + 24*\hr, 0.80);
+}
+
+\foreach \i in {0,...,7} {
+  \pgfmathsetmacro{\xs}{\i * 24 * \hr}
+  \draw[gray!70, thin] (\xs, 0.15) -- (\xs, 1.55);
+}
+
+\def\legY{-0.40}
+\foreach \col/\lab [count=\i from 0] in {blue!55/squad, blue!20/floor, orange!65/lecture window, teal!55/Miasteczko evening, red!60/Thursday surge, gray!15/off} {
+  \pgfmathsetmacro{\xl}{\i * 4.6 + 0.4}
+  \fill[\col] (\xl, \legY) rectangle (\xl+0.45, \legY+0.4);
+  \node[anchor=west] at (\xl+0.55, \legY+0.2) {\lab};
+}
+\end{tikzpicture}}
+\caption{Weekly schedule by role. Each row covers seven days of 24 hourly cells. Lecture windows (orange) cover the six daily slots from which each cohort draws 20 hours per week; cohorts without a lecture in a given slot fall back to the floor bucket (residents) or to off-campus (commuters). The red blocks on Thursday 20:00--23:59 and Friday 00:00--01:59 implement the \emph{czwartek studencki} surge.}
+\label{fig:weekly-schedule}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Disease progression}
+\label{sec:disease-progression}
+
+The health state of an agent at any time takes one of five values: $S$ (susceptible), $E$ (exposed but not yet infectious), $I_a$ (infectious without symptoms), $I_s$ (infectious with symptoms), and $R$ (recovered or removed). The transitions are illustrated in Figure~\ref{fig:state-diagram}. Splitting infectious into $I_a$ and $I_s$ reflects two well-known features of respiratory infections: a non-trivial fraction of cases never develop noticeable symptoms, and asymptomatic infections still contribute to transmission, although at a reduced per-contact rate.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+    bucket/.style={cylinder, shape border rotate=90, draw, fill=blue!10, minimum height=1.6cm, minimum width=1.1cm, aspect=0.25, text centered, inner sep=0.18cm},
+    line/.style={draw, -latex, thick, shorten >=2pt, shorten <=2pt}]
+
+    \node[bucket] (S) at (0,0) {$S$};
+    \node[below=0.05cm of S] {\small Susceptible};
+
+    \node[bucket] (E) at (2.7, 0) {$E$};
+    \node[below=0.05cm of E] {\small Exposed};
+
+    \node[bucket] (Ia) at (5.6, 1.3) {$I_a$};
+    \node[above=0.05cm of Ia] {\small Asymptomatic};
+
+    \node[bucket] (Is) at (5.6, -1.3) {$I_s$};
+    \node[below=0.05cm of Is] {\small Symptomatic};
+
+    \node[bucket] (R) at (8.5, 0) {$R$};
+    \node[below=0.05cm of R] {\small Recovered};
+
+    \path[line] (S) -- node[above]{\small contact} (E);
+    \path[line] (E) -- node[above, sloped]{\small $p_{\mathrm{asymp}},\,T_E$} (Ia);
+    \path[line] (E) -- node[below, sloped]{\small $1-p_{\mathrm{asymp}},\,T_E$} (Is);
+    \path[line] (Ia) -- node[above, sloped]{\small $T_I$} (R);
+    \path[line] (Is) -- node[below, sloped]{\small $T_I$} (R);
+\end{tikzpicture}
+\caption{Disease state diagram. A susceptible agent moves to $E$ on a successful contact (Equation~\eqref{eq:reed-frost}). After a latent period $T_E$, the agent branches with probability $p_{\mathrm{asymp}} = 0.30$ into the asymptomatic compartment $I_a$ or, with the complementary probability, into the symptomatic compartment $I_s$. After an infectious period $T_I$, the agent moves to $R$.}
+\label{fig:state-diagram}
+\end{figure}
+
+The transitions are controlled entirely by per-agent clocks that are drawn at the moment of exposure. When an agent in $S$ is infected during the bucket transmission step (Section~\ref{sec:transmission}), three random variables are sampled and stored on the agent:
+
+\begin{itemize}
+    \item the latent duration $T_E \sim \mathrm{Uniform}\{24, 25, \dots, 48\}$ hours, used as the time spent in $E$;
+    \item the infectious duration $T_I \sim \mathrm{Uniform}\{96, 97, \dots, 144\}$ hours, used as the time spent in $I_a$ or $I_s$;
+    \item the asymptomatic flag $A \sim \mathrm{Bernoulli}(p_{\mathrm{asymp}})$ with $p_{\mathrm{asymp}} = 0.30$.
+\end{itemize}
+
+The agent then advances deterministically through its draws according to
+
+\begin{equation}
+\begin{aligned}
+S &\xrightarrow{\text{contact}} E, \\
+E &\xrightarrow{\,T_E\,}
+\begin{cases}
+I_a & \text{if } A = 1, \\
+I_s & \text{if } A = 0,
+\end{cases} \\
+I_a, I_s &\xrightarrow{\,T_I\,} R.
+\end{aligned}
+\label{eq:state-machine}
+\end{equation}
+
+Once an agent enters $R$ it stays there for the rest of the simulation: reinfection within the simulated horizon is not modelled. Choosing uniform distributions for $T_E$ and $T_I$, rather than the gamma or log-normal distributions typical in continuous models, is a deliberate simplification justified by the hourly time resolution and by the fact that the outbreak shape is sensitive to the mean and dispersion of the infectious period, both of which are reproduced.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Transmission}
+\label{sec:transmission}
+
+Transmission is computed once per hour and independently inside each bucket. Within a single bucket $B$ of $n = |B|$ members, let $\mathcal{S}(B)$ denote the set of susceptible members and $\mathcal{I}_a(B), \mathcal{I}_s(B)$ the sets of asymptomatic and symptomatic infectious members. The effective number of infectious sources is
+
+\begin{equation}
+I_{\mathrm{eff}}(B) \;=\; |\mathcal{I}_s(B)| \;+\; f_a \cdot |\mathcal{I}_a(B)|,
+\label{eq:i-eff}
+\end{equation}
+
+where $f_a = 0.5$ is the relative per-contact infectiousness of an asymptomatic carrier compared with a symptomatic one. Per hour, per susceptible, infection follows a frequency-dependent chain-binomial law: the per-susceptible probability of being newly exposed inside $B$ during a given hour is
+
+\begin{equation}
+p_{\mathrm{inf}}(B) \;=\; 1 - \exp\!\left(-\,\beta_{\mathrm{eff}}(B) \cdot \frac{I_{\mathrm{eff}}(B)}{n-1}\right).
+\label{eq:reed-frost}
+\end{equation}
+
+The dependence on $1/(n-1)$ makes the law frequency-dependent: doubling the bucket size while keeping the fraction of infectious agents constant leaves $p_{\mathrm{inf}}$ unchanged. This matches the intuition that an individual's per-hour exposure is bounded by the number of distinct people they can meaningfully interact with, even in a large room. In the degenerate case $n < 2$ or $\mathcal{I}_s(B) = \mathcal{I}_a(B) = \emptyset$ or $\mathcal{S}(B) = \emptyset$, the bucket contributes no new infections.
+
+The effective transmission rate $\beta_{\mathrm{eff}}(B)$ depends on the bucket kind $k$ and on the global social distancing factor $d \in (0, 1]$ that can be set as an intervention. Specifically,
+
+\begin{equation}
+\beta_{\mathrm{eff}}(B) \;=\; \beta_0 \cdot m_k \cdot d_k,
+\label{eq:beta-eff}
+\end{equation}
+
+where $\beta_0 = 0.42\ \mathrm{h^{-1}}$ is the base hourly transmission rate, $m_k$ is a kind-specific multiplier listed in Table~\ref{tab:params}, and $d_k = d$ for $k \in \{\texttt{lecture}, \texttt{miasteczko\_normal}, \texttt{miasteczko\_thursday}\}$ while $d_k = 1$ otherwise. Distancing therefore lowers transmission in public, scheduled and social settings, but leaves dormitory mixing untouched. This reflects the practical limits on enforcing distancing inside a shared room.
+
+The multipliers calibrate the qualitative ordering of contact intensity. The \texttt{squad} bucket has $m = 1.00$, the highest multiplier, because four students share a room for many hours and contact is essentially continuous. The \texttt{floor} bucket has $m = 0.25$, reflecting the more diffuse, intermittent contact in shared hallways and kitchens. The \texttt{lecture} bucket has $m = 0.15$, lower still, because lecture halls seat students apart for one to two hours at a time. The two Miasteczko buckets have the smallest base multipliers ($0.10$ and $0.20$) but compensate via their larger headcount and via the high-density nature of the social event.
+
+A useful sanity check on $\beta_0$ is the implied basic reproduction number. Under Equation~\eqref{eq:reed-frost}, a single infected agent placed in an otherwise susceptible population generates an expected number of secondary infections approximately equal to
+
+\begin{equation}
+R_0 \;\approx\; \beta_0 \cdot \overline{m} \cdot \mathbb{E}[T_I],
+\label{eq:r0}
+\end{equation}
+
+where $\overline{m}$ is the contact-weighted average of $m_k$ across the buckets the infected agent visits during $T_I$. A target value $R_0 \approx 1.8$ corresponds to a flu-like outbreak with sustained but not explosive growth. The base rate $\beta_0$ is selected by sweeping a small grid of candidates with the helper script \texttt{scripts/calibrate\_beta.py} and picking the value whose empirical attack rate matches the target. The value used throughout this work is $\beta_0 = 0.42\ \mathrm{h^{-1}}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Interventions}
+\label{sec:interventions}
+
+The model exposes three policy parameters that act before any case is reported, and two reactive triggers that fire when an agent develops symptoms. The three policy parameters are:
+
+\begin{itemize}
+    \item \emph{Online lecture fraction} $\rho_{\mathrm{online}} \in [0, 1]$. For each (cohort, hour) pair containing a scheduled lecture, that lecture is independently moved online with probability $\rho_{\mathrm{online}}$. When the lecture is moved online, the corresponding 70-student bucket is dissolved: residents fall back to their \texttt{floor} bucket and commuters to \texttt{off}. Setting $\rho_{\mathrm{online}} = 1$ closes all in-person lectures, which is the analogue of a full school-layer closure in Covasim~\cite{kerr2021covasim}.
+    \item \emph{Social distancing factor} $d \in (0, 1]$. Multiplies $\beta_{\mathrm{eff}}$ in the lecture and Miasteczko buckets only, as defined in Equation~\eqref{eq:beta-eff}. This models the reduced per-contact transmission attributable to masks, increased spacing, and improved ventilation in public settings, without affecting transmission inside a shared dorm room.
+    \item \emph{Miasteczko curfew factor} $c \in [0, 1]$. Multiplies the Thursday surge attendance probabilities (both resident and commuter), modelling a temporary local restriction on the event without changing per-contact transmission rates.
+\end{itemize}
+
+The reactive layer fires once per agent, on the transition from $E$ to $I_s$:
+
+\begin{itemize}
+    \item Self-quarantine. With probability $\sigma_{\mathrm{self}} = 0.75$, the newly symptomatic agent is placed in self-quarantine for the next 5 days. While quarantined, the agent's bucket assignment is overridden by its \texttt{squad} bucket if it is a resident (which still permits same-room transmission, since roommates are not separated) or by \texttt{off} if it is a commuter.
+    \item Squad quarantine. If enabled, each of the agent's three roommates is independently placed in quarantine with probability $\sigma_{\mathrm{squad}} = 0.85$ for the same 5 days. This serves as the analogue of household contact tracing in larger models.
+\end{itemize}
+
+The reactive triggers are fired immediately after the disease-clock advance in each hourly step, so a roommate placed into quarantine in hour $t$ is already off the lecture and Miasteczko layers from hour $t+1$ onwards. Asymptomatic agents do not trigger either layer, which is the main reason the asymptomatic fraction $p_{\mathrm{asymp}}$ and the asymptomatic transmissibility $f_a$ together determine how effective contact tracing can possibly be.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Simulation loop}
+\label{sec:sim-loop}
+
+Each simulation step represents one hour of campus life. The full sequence is summarised in Algorithm~\ref{alg:hourly-step}. Every agent is first placed into its current bucket; transmission is sampled inside each bucket using Equation~\eqref{eq:reed-frost}; the disease clock of every infected agent is advanced; quarantine counters are decremented; and any newly symptomatic agent triggers self-isolation and, where applicable, squad quarantine. The model is run for a horizon of 100 days (2{,}400 hourly steps), starting from $n_{\mathrm{seed}} = 5$ exposed agents drawn uniformly at random from the population. The complete parameter set used throughout this report is collected in Table~\ref{tab:params}.
+
+\begin{algorithm}[!htbp]
+\SetKwInOut{Input}{input}
+\SetKwData{Locs}{loc}\SetKwData{Buckets}{buckets}\SetKwData{Kind}{kind}
+\SetKwData{Health}{health}\SetKwData{Beff}{$\beta_{\mathrm{eff}}$}\SetKwData{Ieff}{$I_{\mathrm{eff}}$}
+\SetKwData{Newly}{newly\_symptomatic}
+\SetKwFunction{ResolveLoc}{resolveLocation}\SetKwFunction{SampleDraws}{sampleDraws}
+\SetKwFunction{Expose}{expose}
+\SetKwFunction{SelfQuar}{startSelfQuarantine}\SetKwFunction{SquadQuar}{startSquadQuarantine}
+\Input{Population $\mathcal{A}$, current hour $t$, configuration $\Theta$}
+\BlankLine
+$(d, h) \leftarrow$ weekday and hour-of-day from $t$\;
+\ForEach{$a \in \mathcal{A}$}{
+  $\Locs[a] \leftarrow \ResolveLoc(a, d, h, \Theta)$\;
+}
+Group agents into buckets $\Buckets$ by \Locs\;
+\ForEach{bucket $B \in \Buckets$ with $\Kind(B) \ne \mathrm{off}$}{
+  $n \leftarrow |B|$\;
+  \If{$n < 2$ \KwSty{or} no susceptible \KwSty{or} no infectious in $B$}{\textbf{continue}\;}
+  $\Ieff \leftarrow |\mathcal{I}_s \cap B| + f_a \cdot |\mathcal{I}_a \cap B|$\;
+  $\Beff \leftarrow \beta_0 \cdot m_{\Kind(B)} \cdot d_{\Kind(B)}$\;
+  $p \leftarrow 1 - \exp\bigl(-\Beff \cdot \Ieff / (n-1)\bigr)$\;
+  \ForEach{susceptible $a \in B$}{
+    \If{$\mathrm{Bernoulli}(p)$}{
+      $\mathrm{draws} \leftarrow \SampleDraws(\Theta)$\;
+      $\Expose(a, \mathrm{draws})$\;
+    }
+  }
+}
+\ForEach{$a \in \mathcal{A}$ with $\Health(a) \in \{E, I_a, I_s\}$}{
+  Advance per-agent clock by one hour, transition state if the duration is reached\;
+}
+\ForEach{quarantined agent $a$}{Decrement quarantine counter by one hour\;}
+$\Newly \leftarrow \{a \in \mathcal{A} :$ entered $I_s$ this hour$\}$\;
+\ForEach{$a \in \Newly$}{
+  $\SelfQuar(a, \Theta)$\;
+  \If{$a$ is a resident}{$\SquadQuar(\mathrm{squadMates}(a), \Theta)$\;}
+}
+\caption{One hourly simulation step on the AGH campus.}
+\label{alg:hourly-step}
+\end{algorithm}
+
+\begin{table}[!htbp]
+\centering
+\caption{Baseline simulation parameters, grouped by purpose. Values correspond to the \texttt{flu\_like} preset in \texttt{config.py}.}
+\label{tab:params}
+\small
+\begin{tabularx}{\columnwidth}{@{}llrX@{}} \toprule
+Group & Symbol & Value & Description \\ \midrule
+\multirow{5}{*}{Population}
+ & $N_r$ & 4{,}900 & Resident students \\
+ & $N_c$ & 2{,}100 & Commuter students \\
+ & $K$ & 100 & Number of cohorts \\
+ & $s_c$ & 70 & Students per cohort (49 res $+$ 21 com) \\
+ & $L_{\mathrm{wk}}$ & 20 & Lecture hours per cohort per week \\ \midrule
+\multirow{4}{*}{Dorm layout}
+ & $N_d$ & 20 & Number of dormitories \\
+ & $F_d$ & 10 & Floors per dormitory \\
+ & $S_f$ & 7 & Squads per floor \\
+ & $r_s$ & 4 & Residents per squad \\ \midrule
+\multirow{3}{*}{Disease}
+ & $T_E$ & 24--48 h & Latent period range \\
+ & $T_I$ & 96--144 h & Infectious period range \\
+ & $p_{\mathrm{asymp}}$ & 0.30 & Asymptomatic probability \\ \midrule
+\multirow{7}{*}{Transmission}
+ & $\beta_0$ & 0.42 h$^{-1}$ & Base hourly transmission rate \\
+ & $f_a$ & 0.50 & Asymptomatic infectiousness factor \\
+ & $m_{\mathrm{squad}}$ & 1.00 & Squad multiplier \\
+ & $m_{\mathrm{floor}}$ & 0.25 & Floor multiplier \\
+ & $m_{\mathrm{lecture}}$ & 0.15 & Lecture multiplier \\
+ & $m_{\mathrm{miaz,norm}}$ & 0.10 & Miasteczko normal multiplier \\
+ & $m_{\mathrm{miaz,thu}}$ & 0.20 & Miasteczko Thursday multiplier \\ \midrule
+\multirow{4}{*}{Schedule}
+ & $p_{r,\mathrm{eve}}$ & 0.15 & Resident weekday evening attendance \\
+ & $p_{c,\mathrm{eve}}$ & 0.05 & Commuter weekday evening attendance \\
+ & $p_{r,\mathrm{thu}}$ & 0.60 & Resident Thursday surge attendance \\
+ & $p_{c,\mathrm{thu}}$ & 0.25 & Commuter Thursday surge attendance \\ \midrule
+\multirow{6}{*}{Interventions}
+ & $\rho_{\mathrm{online}}$ & 0.00 & Lecture-online probability \\
+ & $d$ & 1.00 & Social distancing factor \\
+ & $c$ & 1.00 & Miasteczko curfew factor \\
+ & $\sigma_{\mathrm{self}}$ & 0.75 & Self-quarantine compliance \\
+ & $\sigma_{\mathrm{squad}}$ & 0.85 & Squad quarantine compliance \\
+ & $Q_d$ & 5 days & Quarantine duration \\ \midrule
+\multirow{3}{*}{Run}
+ & $H$ & 2{,}400 h & Simulation horizon (100 days) \\
+ & $n_{\mathrm{seed}}$ & 5 & Initial exposed agents \\
+ & $R_0^{\star}$ & 1.80 & Calibration target for $R_0$ \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\SectionTitleExperiments}
+\label{sec:experiments}
+
+% the following content of the section should be removed from the final version of the report.
+
+\emph{Experimental research results with detailed analyses and comments.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Figures and tables}
+\label{sec:figures-tables}
+
+The text should contain references to all figures and tables used in the paper.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Figures}
+\label{sec:figures}
+
+Examplary reference to Figure~\ref{fig:ex1}.
+
+\begin{figure}[!htbp]
+  \centering
+\includegraphics[width=.7\textwidth]{example.pdf}
+\caption{Exemplary figure (source: \cite{author2021title})}
+\label{fig:ex1}
+\end{figure}
+
+In the case of figures, you can refer to individual subfigures (Figure~\ref{fig:sub1} and Figure~\ref{fig:sub2}) and to the entire Figure~\ref{fig:ex2}.
+
+\begin{figure}[!htbp]
+\begin{center}
+\subfigure[Title 1]{%
+\label{fig:sub1}
+\includegraphics[width=0.48\textwidth]{example.pdf}}%
+\subfigure[Title 2]{%
+\label{fig:sub2}
+\includegraphics[width=0.48\textwidth]{example.pdf}}
+\end{center}
+\caption{Another exemplary figures (source: \cite{author2021title})}
+\label{fig:ex2}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\subsubsection{Tables}
+\label{sec:tables}
+
+Exemplary Table~\ref{tab:ex1}.
+
+\begin{table}[!htbp]
+\centering
+\caption[Exemplary table]{Exemplary table}
+\begin{tabularx}{\columnwidth}{@{}YYYYYYY@{}} \toprule
+  & \multicolumn{2}{c}{\small\textbf{Best}} & \multicolumn{2}{c}{\small\textbf{Average}} & \multicolumn{2}{c}{\small\textbf{Worst}} \\ \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+  \textbf{No.} & \textbf{AB} & \textbf{CD} & \textbf{FE} & \textbf{GH} & \textbf{IJ} & \textbf{KL} \\ \midrule
+  \textit{1.} & 10 & 89 & 58 & 244 & 6 & 70 \\  
+  \textit{2.} & 15 & 87 & 57 & 147 & 4 & 82 \\
+  \textit{3.} & 23 & 45 & 55 & 151 & 2 & 38 \\
+  \textit{4.} & 34 & 90 & 55 & 246 & 1 & 82 \\
+  \textit{5.} & 56 & 75 & 54 & 255 & 0 & 73 \\ \bottomrule
+\end{tabularx}
+\label{tab:ex1}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\SectionTitleSummary}
+\label{sec:conclusions}
+
+% the following content of the section should be removed from the final version of the report.
+
+\emph{Summary of the research results, conclusions and plans for further work.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\printbibliography
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
