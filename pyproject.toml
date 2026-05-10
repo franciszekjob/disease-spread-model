@@ -1,12 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "disease-spread-model"
 version = "0.1.0"
-description = "Add your description here"
+description = "AGE agent-based disease spread on the AGH campus (Mesa)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "dash>=2.18.0",
     "matplotlib>=3.10.8",
     "mesa<3.0",
     "networkx>=3.6.1",
+    "numpy>=2.0.0",
+    "pillow>=10.0.0",
     "plotly>=6.7.0",
 ]
+[project.scripts]
+agh-sim = "disease_spread_model.runner:main"
+agh-viz = "disease_spread_model.server:main"
+agh-dashboard = "disease_spread_model.dashboard_launcher:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/disease_spread_model"]
