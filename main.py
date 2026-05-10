@@ -1,6 +1,5 @@
-def main():
-    print("Hello from disease-spread-model!")
+from disease_spread_model.cli import main
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

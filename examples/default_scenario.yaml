@@ -1,0 +1,68 @@
+simulation:
+  scenario_name: baseline_agh
+  population:
+    size: 2000
+    dorm_resident_share: 0.45
+    initial_exposed: 8
+    initial_infectious: 4
+    off_campus_household_size: 2
+    mean_sociability: 0.55
+    mean_compliance: 0.7
+  campus:
+    class_group_count: 80
+    class_group_size: 30
+    dorm_group_size: 6
+    home_contact_limit: 5
+    class_contact_limit: 8
+    campus_contact_limit: 10
+    event_contact_limit: 18
+    thursday_event_capacity: 300
+  disease:
+    beta_home: 0.08
+    beta_class: 0.05
+    beta_campus: 0.03
+    beta_event: 0.07
+    incubation_hours_min: 36
+    incubation_hours_max: 96
+    infectious_hours_min: 96
+    infectious_hours_max: 168
+    asymptomatic_share: 0.35
+    asymptomatic_infectiousness: 0.65
+    symptomatic_quarantine_delay_hours: 6
+  schedule:
+    class_sessions_per_group: 2
+    class_session_duration_hours: 2
+    weekday_campus_start_hour: 8
+    weekday_campus_end_hour: 18
+    weekday_social_start_hour: 18
+    weekday_social_end_hour: 22
+    weekend_social_start_hour: 12
+    weekend_social_end_hour: 23
+    home_start_hour: 22
+    home_end_hour: 7
+    thursday_event_weekday: 3
+    thursday_event_start_hour: 19
+    thursday_event_duration_hours: 4
+  interventions:
+    start_day:
+    active_infection_threshold:
+    prevalence_threshold:
+    isolate_symptomatic: false
+    quarantine_contacts: false
+    quarantine_duration_hours: 120
+    cancel_events: false
+    event_capacity_multiplier: 1.0
+    remote_learning_share: 0.0
+    distancing_multiplier: 1.0
+    social_contact_reduction: 0.0
+    tracing_lookback_days: 3
+  runtime:
+    simulation_days: 90
+    random_seed: 42
+  output:
+    batch_output_csv: outputs/batch_results.csv
+
+batch:
+  repetitions: 12
+  seed_stride: 1
+  output_csv: outputs/batch_results.csv

@@ -1,7 +1,7 @@
 [project]
 name = "disease-spread-model"
 version = "0.1.0"
-description = "Add your description here"
+description = "Mesa application for simulating disease spread on the AGH campus"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -9,3 +9,6 @@ dependencies = [
     "mesa<3.0",
     "networkx>=3.6.1",
 ]
+
+[project.scripts]
+disease-spread-model = "disease_spread_model.cli:main"
