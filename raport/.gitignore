@@ -1,0 +1,62 @@
+# LaTeX / BibLaX / Biber auxiliary and build outputs
+*.acn
+*.acr
+*.alg
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.fmt
+*.fot
+*.glg
+*.glo
+*.gls
+*.glx
+*.gxg
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lof
+*.log
+*.lot
+*.mw
+*.nav
+*.nlo
+*.out
+*.pag
+*.ptc
+*.run.xml
+*.snm
+*.spl
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.tdo
+*.toc
+*.vrb
+*.xdv
+*-blx.aux
+*-blx.bib
+*-concordance.tex
+*-converted-to.*
+*-gnuplottex-*
+
+# latexmk
+/.latexmkrc-*
+/.latexmk-history
+
+# Generated figures / temp (uncomment if you do not commit these)
+# images/*.pdf
+
+# Editor / OS
+.DS_Store
+*~
+\#*\#
+.#*
+
+# Compiled report output
+project-report-template.pdf
