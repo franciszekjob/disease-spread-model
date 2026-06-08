@@ -1,0 +1,42 @@
+scenario,param,value,peak_daily_incidence,peak_day,attack_rate
+baseline,-,-,70.0,1,0.1283
+Online lectures (ρ_online),rho_online,0.0,63.2,1,0.1218
+Online lectures (ρ_online),rho_online,0.25,59.7,1,0.0955
+Online lectures (ρ_online),rho_online,0.5,61.2,1,0.0904
+Online lectures (ρ_online),rho_online,0.75,59.8,1,0.0717
+Online lectures (ρ_online),rho_online,1.0,58.7,1,0.0724
+Social distancing (δ),social_distancing_factor,1.0,63.2,1,0.1218
+Social distancing (δ),social_distancing_factor,0.8,61.7,1,0.11
+Social distancing (δ),social_distancing_factor,0.6,61.7,1,0.0813
+Social distancing (δ),social_distancing_factor,0.4,58.7,1,0.0678
+Social distancing (δ),social_distancing_factor,0.2,59.5,1,0.0586
+Thursday curfew (τ),miasteczko_curfew_factor,1.0,63.2,1,0.1218
+Thursday curfew (τ),miasteczko_curfew_factor,0.75,63.2,1,0.1391
+Thursday curfew (τ),miasteczko_curfew_factor,0.5,63.2,1,0.1193
+Thursday curfew (τ),miasteczko_curfew_factor,0.25,63.2,1,0.0917
+Thursday curfew (τ),miasteczko_curfew_factor,0.0,63.2,1,0.0895
+heatmap rho x delta,"rho=0.0,delta=1.0",-,-,-,0.1145
+heatmap rho x delta,"rho=0.25,delta=1.0",-,-,-,0.0898
+heatmap rho x delta,"rho=0.5,delta=1.0",-,-,-,0.0896
+heatmap rho x delta,"rho=0.75,delta=1.0",-,-,-,0.0663
+heatmap rho x delta,"rho=1.0,delta=1.0",-,-,-,0.0712
+heatmap rho x delta,"rho=0.0,delta=0.8",-,-,-,0.0938
+heatmap rho x delta,"rho=0.25,delta=0.8",-,-,-,0.0831
+heatmap rho x delta,"rho=0.5,delta=0.8",-,-,-,0.0753
+heatmap rho x delta,"rho=0.75,delta=0.8",-,-,-,0.0713
+heatmap rho x delta,"rho=1.0,delta=0.8",-,-,-,0.071
+heatmap rho x delta,"rho=0.0,delta=0.6",-,-,-,0.076
+heatmap rho x delta,"rho=0.25,delta=0.6",-,-,-,0.073
+heatmap rho x delta,"rho=0.5,delta=0.6",-,-,-,0.0661
+heatmap rho x delta,"rho=0.75,delta=0.6",-,-,-,0.0638
+heatmap rho x delta,"rho=1.0,delta=0.6",-,-,-,0.0684
+heatmap rho x delta,"rho=0.0,delta=0.4",-,-,-,0.0721
+heatmap rho x delta,"rho=0.25,delta=0.4",-,-,-,0.0643
+heatmap rho x delta,"rho=0.5,delta=0.4",-,-,-,0.0597
+heatmap rho x delta,"rho=0.75,delta=0.4",-,-,-,0.0612
+heatmap rho x delta,"rho=1.0,delta=0.4",-,-,-,0.0567
+heatmap rho x delta,"rho=0.0,delta=0.2",-,-,-,0.0575
+heatmap rho x delta,"rho=0.25,delta=0.2",-,-,-,0.057
+heatmap rho x delta,"rho=0.5,delta=0.2",-,-,-,0.0531
+heatmap rho x delta,"rho=0.75,delta=0.2",-,-,-,0.0609
+heatmap rho x delta,"rho=1.0,delta=0.2",-,-,-,0.0576
